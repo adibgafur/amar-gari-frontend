@@ -1,0 +1,370 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/><meta name="description" content="Amar Gari - Professional Driving Training Institute in Bangladesh. Learn driving safely, get license support, and practical road training.">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Course Progress - Amar Gari</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#e9c400",
+                        "on-primary-container": "#705e00",
+                        "on-surface": "#e4e2e1",
+                        "inverse-primary": "#705d00",
+                        "surface-container": "#1f2020",
+                        "tertiary-fixed": "#e2e2e2",
+                        "background": "#131313",
+                        "secondary": "#c8c6c5",
+                        "on-background": "#e4e2e1",
+                        "secondary-container": "#4a4949",
+                        "error": "#ffb4ab",
+                        "tertiary": "#f6f6f6",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-container": "#5e5f60",
+                        "surface-dim": "#131313",
+                        "outline": "#999077",
+                        "secondary-fixed": "#e5e2e1",
+                        "primary-fixed-dim": "#e9c400",
+                        "primary": "#fff6df",
+                        "on-primary-fixed-variant": "#544600",
+                        "on-primary": "#3a3000",
+                        "inverse-on-surface": "#303030",
+                        "surface": "#131313",
+                        "surface-variant": "#353535",
+                        "surface-container-low": "#1b1c1c",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "tertiary-container": "#d9dada",
+                        "surface-container-highest": "#353535",
+                        "primary-container": "#ffd700",
+                        "on-secondary-container": "#bab8b7",
+                        "on-surface-variant": "#d0c6ab",
+                        "on-secondary": "#313030",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-error-container": "#ffdad6",
+                        "on-error": "#690005",
+                        "on-tertiary": "#2f3131",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-primary-fixed": "#221b00",
+                        "primary-fixed": "#ffe16d",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "outline-variant": "#4d4732",
+                        "error-container": "#93000a",
+                        "surface-bright": "#393939",
+                        "inverse-surface": "#e4e2e1",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed-variant": "#474646"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "stack-lg": "32px",
+                        "section-gap": "80px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "margin-mobile": "20px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Sora"],
+                        "headline-xl": ["Sora"],
+                        "headline-lg-mobile": ["Sora"],
+                        "headline-lg": ["Sora"],
+                        "label-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .liquid-glass-modal {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        .glow-accent {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+        .glow-accent:hover {
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+        }
+        .bg-pattern {
+            background-image: radial-gradient(circle at 50% 0%, rgba(255, 215, 0, 0.05) 0%, transparent 50%),
+                              radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.02) 0%, transparent 40%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen overflow-x-hidden font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Ambient Background Elements -->
+<div class="fixed inset-0 z-[-1] pointer-events-none bg-pattern"></div>
+<div class="fixed top-[-20%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-primary-container/5 blur-[120px] pointer-events-none"></div>
+<!-- TopNavBar (Web) -->
+<nav class="hidden md:flex sticky top-0 z-50 justify-between items-center px-gutter w-full max-w-container-max mx-auto h-20 bg-surface/80 backdrop-blur-xl dark:bg-surface/80 bg-gradient-to-b from-surface to-transparent shadow-none">
+<div class="font-headline-md text-headline-md font-bold text-primary-container dark:text-primary-container">
+            Amar Gari
+        </div>
+<div class="flex gap-stack-lg items-center">
+<a class="text-on-surface-variant font-label-md hover:text-primary-container transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-primary-container font-bold border-b-2 border-primary-container pb-1 hover:text-primary-container transition-colors duration-200" href="#">Courses</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary-container transition-colors duration-200" href="#">Sessions</a>
+<a class="text-on-surface-variant font-label-md hover:text-primary-container transition-colors duration-200" href="#">Settings</a>
+</div>
+<div class="flex gap-stack-md items-center">
+<button class="text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">help</span>
+</button>
+<button class="bg-primary-container text-on-primary-container font-label-md text-label-md px-6 py-2 rounded-full hover:scale-95 transition-transform duration-150 glow-accent">
+                Book Session
+            </button>
+<img alt="Student Profile Avatar" class="w-10 h-10 rounded-full border border-outline-variant/30" data-alt="A close-up portrait of a young professional looking directly at the camera, set against a neutral, slightly dark background. The lighting is soft and focused on the face, creating a modern, clean aesthetic that fits seamlessly into a dark-mode, premium digital interface. The subject exudes confidence and approachability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjkDSaUt455EAkXwGJEkZiXxw7tbE8B7Kb66BM9WHiztZ9AWlH1jMVshtt6pHH0BfF0UdJ4TsMAz_RUrgSANfebcs--GSV0Dfxzshn-yibFBQjREpsigSxYM02PJqyyhd7eHClw0668VW10NE7quqLFozGsPl6XL0mxhzQcQqUNM6Ax8T-aMz16ZyqDma_0UdZM24VWKWwSZoVewKX6SBT1YIj-urBC-w_ZsvIK5UEdlyACSd25DW9TwooAoJbFU0Ss6ksKrHyBNQ"/>
+</div>
+</nav>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter py-stack-lg flex gap-gutter">
+<!-- SideNavBar (Web) -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-120px)] w-64 sticky top-24 py-stack-lg bg-surface-container-low/60 backdrop-blur-xl dark:bg-surface-container-low/60 border-r border-outline-variant/10 shadow-xl rounded-2xl overflow-hidden liquid-glass">
+<div class="px-6 mb-8 flex items-center gap-4">
+<img alt="Student Profile" class="w-12 h-12 rounded-full border-2 border-primary-container" data-alt="A close-up portrait of a young professional looking directly at the camera, set against a neutral, slightly dark background. The lighting is soft and focused on the face, creating a modern, clean aesthetic that fits seamlessly into a dark-mode, premium digital interface. The subject exudes confidence and approachability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdgLpV-tXzIPRcFhr0G4yzBNuvOiuAorN-55AJtn6pmA0iOXN0n-KUbWIJ6pLaC-J3qT0O5k7vB7AHRLIMixqlQMcXeKN1upKUSStwGfjMpbP5YgB4_GlwEpJojUPnrn194_M-uX1nGNH0A3l8rTj-NdscczJSp7GxBPpMC7iHD78VjCrd8D7Rpz8FECaY8Fe6_J4au_UFmHwPl0i0BL1XglFFCMyV2CcwELIneZNP_qTPMkcQXHxqxuJgwQWolo_F-n36_NU6F28"/>
+<div>
+<div class="font-label-md text-label-md font-bold text-on-surface">Amar Gari Student</div>
+<div class="text-xs text-primary-container">Pro Learner</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-stack-md text-on-surface-variant py-3 px-6 hover:bg-surface-variant/30 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-stack-md bg-secondary-container/30 text-primary-container border-l-4 border-primary-container py-3 px-6 rounded-r-lg translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="font-label-md text-label-md">My Courses</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant py-3 px-6 hover:bg-surface-variant/30 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-label-md text-label-md">Live Sessions</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant py-3 px-6 hover:bg-surface-variant/30 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md text-label-md">Materials</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant py-3 px-6 hover:bg-surface-variant/30 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full border-1.5 border-primary-container text-primary-container font-label-md text-label-md py-2 rounded-full hover:bg-primary-container hover:text-on-primary-container transition-colors mb-4">
+                    Go Pro
+                </button>
+<div class="flex flex-col gap-2 border-t border-outline-variant/20 pt-4">
+<a class="flex items-center gap-stack-md text-on-surface-variant py-2 hover:text-primary-container transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant py-2 hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col gap-section-gap pb-24 md:pb-0">
+<!-- Hero / Course Overview -->
+<section class="liquid-glass rounded-2xl p-6 md:p-10 relative overflow-hidden flex flex-col md:flex-row gap-8 items-center md:items-start">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/10 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/3"></div>
+<div class="flex-1 z-10">
+<div class="inline-flex items-center gap-2 bg-surface-variant/50 backdrop-blur-md border border-outline-variant/30 rounded-full px-3 py-1 mb-4">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-md text-xs text-on-surface">Active Enrollment</span>
+</div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Standard Driving Package</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 max-w-2xl">Master the fundamentals of safe driving, traffic laws, and vehicle control. This comprehensive course prepares you for both written and practical examinations.</p>
+<div class="flex flex-wrap gap-4 items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">speed</span>
+<span class="font-label-md text-label-md text-on-surface">65% Completed</span>
+</div>
+<div class="w-full md:w-64 h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full w-[65%] glow-accent relative">
+<div class="absolute inset-0 bg-white/20 w-full animate-[shimmer_2s_infinite]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-shrink-0 flex flex-col gap-4 z-10 w-full md:w-auto">
+<button class="w-full md:w-auto bg-primary-container text-on-primary-container font-label-md text-label-md px-8 py-4 rounded-full hover:scale-105 transition-transform duration-200 glow-accent flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">calendar_month</span>
+                        Book Next Session
+                    </button>
+<button class="w-full md:w-auto bg-surface-variant/30 text-on-surface font-label-md text-label-md px-8 py-3 rounded-full hover:bg-surface-variant/50 border border-outline-variant/20 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">description</span>
+                        Download Logbook
+                    </button>
+</div>
+</section>
+<!-- Curriculum Modules Grid -->
+<section>
+<div class="flex justify-between items-end mb-8">
+<h2 class="font-headline-md text-headline-md text-on-surface">Course Modules</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Module 1: Completed -->
+<div class="liquid-glass rounded-2xl p-6 flex flex-col h-full border-l-4 border-l-primary-container opacity-80">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<div class="font-label-md text-xs text-primary-container uppercase tracking-wider mb-1">Module 1</div>
+<h3 class="font-headline-md text-lg font-semibold text-on-surface">Basic Controls</h3>
+</div>
+</div>
+<span class="font-label-md text-xs text-primary-container border border-primary-container/30 px-2 py-1 rounded-md bg-primary-container/10">Completed</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant mb-6 flex-1">Introduction to vehicle components, steering techniques, and pedal management in a controlled environment.</p>
+<div class="flex flex-wrap gap-2 pt-4 border-t border-outline-variant/10">
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-surface-variant transition-colors text-xs font-label-md text-on-surface">
+<span class="material-symbols-outlined text-[16px]">play_circle</span> Re-watch Video
+                            </button>
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-surface-variant transition-colors text-xs font-label-md text-on-surface">
+<span class="material-symbols-outlined text-[16px]">quiz</span> Review Quiz
+                            </button>
+</div>
+</div>
+<!-- Module 2: Completed -->
+<div class="liquid-glass rounded-2xl p-6 flex flex-col h-full border-l-4 border-l-primary-container opacity-80">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<div class="font-label-md text-xs text-primary-container uppercase tracking-wider mb-1">Module 2</div>
+<h3 class="font-headline-md text-lg font-semibold text-on-surface">Traffic Signs &amp; Rules</h3>
+</div>
+</div>
+<span class="font-label-md text-xs text-primary-container border border-primary-container/30 px-2 py-1 rounded-md bg-primary-container/10">Completed</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant mb-6 flex-1">Comprehensive review of road signs, right-of-way rules, and standard traffic regulations.</p>
+<div class="flex flex-wrap gap-2 pt-4 border-t border-outline-variant/10">
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-surface-variant transition-colors text-xs font-label-md text-on-surface">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span> PDF Guide
+                            </button>
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-surface-variant transition-colors text-xs font-label-md text-on-surface">
+<span class="material-symbols-outlined text-[16px]">quiz</span> Review Quiz
+                            </button>
+</div>
+</div>
+<!-- Module 3: In Progress (Active) -->
+<div class="liquid-glass rounded-2xl p-6 flex flex-col h-full border border-primary-container/50 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container/10 rounded-full blur-[40px] -translate-y-1/2 translate-x-1/2 group-hover:bg-primary-container/20 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center glow-accent">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<div>
+<div class="font-label-md text-xs text-primary-container uppercase tracking-wider mb-1">Module 3</div>
+<h3 class="font-headline-md text-lg font-semibold text-on-surface">Navigating Junctions</h3>
+</div>
+</div>
+<span class="font-label-md text-xs text-background border border-primary-container px-2 py-1 rounded-md bg-primary-container">In Progress</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant mb-6 flex-1 relative z-10">Advanced techniques for approaching, evaluating, and safely navigating complex intersections and roundabouts.</p>
+<div class="flex flex-wrap gap-2 pt-4 border-t border-outline-variant/20 relative z-10">
+<button class="flex items-center gap-1 px-4 py-2 rounded-full bg-primary-container/20 text-primary-container hover:bg-primary-container/30 transition-colors text-sm font-label-md border border-primary-container/30">
+<span class="material-symbols-outlined text-[18px]">play_circle</span> Resume Video
+                            </button>
+<button class="flex items-center gap-1 px-4 py-2 rounded-full bg-surface-container-high hover:bg-surface-variant transition-colors text-sm font-label-md text-on-surface border border-outline-variant/30">
+<span class="material-symbols-outlined text-[18px]">quiz</span> Practice Quiz
+                            </button>
+</div>
+</div>
+<!-- Module 4: Locked -->
+<div class="liquid-glass rounded-2xl p-6 flex flex-col h-full border border-outline-variant/10 opacity-50 grayscale-[50%]">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<div>
+<div class="font-label-md text-xs text-on-surface-variant uppercase tracking-wider mb-1">Module 4</div>
+<h3 class="font-headline-md text-lg font-semibold text-on-surface">Highway Driving</h3>
+</div>
+</div>
+<span class="font-label-md text-xs text-on-surface-variant border border-outline-variant/30 px-2 py-1 rounded-md bg-surface-container-highest">Locked</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant mb-6 flex-1">Merging, maintaining high speeds safely, overtaking, and exiting highways.</p>
+<div class="pt-4 border-t border-outline-variant/10">
+<p class="text-xs text-on-surface-variant font-label-md italic">Complete Module 3 to unlock</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- BottomNavBar (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex lg:hidden justify-around items-center px-4 pb-safe pt-2 bg-surface/90 backdrop-blur-lg dark:bg-surface/90 shadow-2xl rounded-t-xl border-t border-outline-variant/10">
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2 px-6 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-xs mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2 px-6 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-md text-xs mt-1">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl py-2 px-6 shadow-[0_0_20px_rgba(255,215,0,0.2)] scale-90 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-label-md text-xs mt-1 font-bold">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2 px-6 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-xs mt-1">Settings</span>
+</a>
+</nav>
+<style>
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom, 16px);
+        }
+    </style>
+</body></html>

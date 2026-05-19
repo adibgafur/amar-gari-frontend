@@ -1,0 +1,614 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Role & Permissions – Amar Gari Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: { extend: {
+        "colors": { "on-tertiary": "#2f3131","outline-variant": "#4d4732","outline": "#999077","secondary-fixed": "#e5e2e1","surface-variant": "#353535","on-secondary": "#313030","primary": "#fff6df","surface-container": "#1f2020","surface-container-low": "#1b1c1c","on-primary-fixed-variant": "#544600","tertiary-container": "#d9dada","on-error": "#690005","secondary-container": "#4a4949","on-tertiary-fixed": "#1a1c1c","surface-bright": "#393939","on-surface-variant": "#d0c6ab","on-tertiary-fixed-variant": "#454747","primary-container": "#ffd700","on-background": "#e4e2e1","secondary": "#c8c6c5","on-secondary-fixed": "#1c1b1b","on-primary-fixed": "#221b00","on-primary": "#3a3000","surface-container-lowest": "#0e0e0e","tertiary-fixed-dim": "#c6c6c7","on-surface": "#e4e2e1","surface": "#131313","inverse-primary": "#705d00","inverse-surface": "#e4e2e1","surface-dim": "#131313","tertiary-fixed": "#e2e2e2","on-primary-container": "#705e00","surface-container-highest": "#353535","primary-fixed-dim": "#e9c400","tertiary": "#f6f6f6","error-container": "#93000a","on-secondary-fixed-variant": "#474646","surface-tint": "#e9c400","background": "#131313","inverse-on-surface": "#303030","on-error-container": "#ffdad6","on-tertiary-container": "#5e5f60","primary-fixed": "#ffe16d","surface-container-high": "#2a2a2a","error": "#ffb4ab" },
+        "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px","2xl": "1.5rem"},
+        "fontFamily": {"headline-lg": ["Sora"],"body-md": ["Hanken Grotesk"],"headline-md": ["Sora"],"headline-lg-mobile": ["Sora"],"body-lg": ["Hanken Grotesk"],"label-md": ["Hanken Grotesk"],"headline-xl": ["Sora"]},
+        "fontSize": {"headline-lg": ["32px", {"lineHeight": "1.2","fontWeight": "700"}],"body-md": ["16px", {"lineHeight": "1.6","fontWeight": "400"}],"headline-md": ["24px", {"lineHeight": "1.3","fontWeight": "600"}],"headline-lg-mobile": ["28px", {"lineHeight": "1.2","fontWeight": "700"}],"body-lg": ["18px", {"lineHeight": "1.6","fontWeight": "400"}],"label-md": ["14px", {"lineHeight": "1.2","letterSpacing": "0.05em","fontWeight": "600"}],"headline-xl": ["48px", {"lineHeight": "1.1","letterSpacing": "-0.02em","fontWeight": "700"}]}
+      }}
+    }
+  </script>
+  <style>
+    .glass-panel { background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+    .glass-modal { background: rgba(19,19,19,0.95); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8); }
+    .yellow-glow { box-shadow: 0 0 20px rgba(255,215,0,0.2); }
+    .liquid-bg { background: radial-gradient(circle at top right,rgba(255,215,0,0.05) 0%,transparent 40%),radial-gradient(circle at bottom left,rgba(255,215,0,0.03) 0%,transparent 40%); }
+    .sidebar-item { display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:12px; font-family:'Hanken Grotesk',sans-serif; font-size:14px; font-weight:500; color:#d0c6ab; transition:all 0.2s; cursor:pointer; text-decoration:none; }
+    .sidebar-item:hover { background:rgba(255,255,255,0.07); color:#e4e2e1; }
+    .sidebar-item.active { background:rgba(255,215,0,0.15); color:#ffd700; }
+    .sidebar-item .material-symbols-outlined { font-size:20px; color:#d0c6ab; }
+    .sidebar-item.active .material-symbols-outlined { color:#ffd700; }
+    ::-webkit-scrollbar { width:6px; } ::-webkit-scrollbar-track { background:#131313; } ::-webkit-scrollbar-thumb { background:#353535; border-radius:3px; }
+    /* Custom checkbox styles */
+    .perm-checkbox { width:16px; height:16px; border-radius:4px; cursor:pointer; accent-color:#ffd700; flex-shrink:0; }
+    .perm-checkbox:disabled { opacity:0.6; cursor:not-allowed; }
+    .role-header-admin { background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,215,0,0.05)); border-color: rgba(255,215,0,0.4); }
+    .role-header-manager { background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(59,130,246,0.05)); border-color: rgba(59,130,246,0.4); }
+    .role-header-student { background: linear-gradient(135deg, rgba(34,197,94,0.2), rgba(34,197,94,0.05)); border-color: rgba(34,197,94,0.4); }
+    .perm-category { border-bottom: 1px solid rgba(77,71,50,0.3); }
+    .perm-category:last-child { border-bottom: none; }
+    /* Tab buttons */
+    .role-tab { padding:8px 20px; border-radius:9999px; font-size:14px; font-weight:600; font-family:'Hanken Grotesk',sans-serif; color:#d0c6ab; cursor:pointer; transition:all 0.2s; border:1px solid transparent; }
+    .role-tab.active { background:rgba(255,215,0,0.15); color:#ffd700; border-color:rgba(255,215,0,0.3); }
+    .role-tab:not(.active):hover { background:rgba(255,255,255,0.05); }
+    .role-panel { display:none; }
+    .role-panel.active { display:block; }
+  </style>
+</head>
+<body class="bg-background text-on-surface liquid-bg min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-full w-64 bg-surface-container-low border-r border-outline-variant/40 flex flex-col z-40">
+    <div class="p-6 border-b border-outline-variant/30">
+      <a href="../index.html" class="flex items-center gap-3">
+        <img src="../assets/logo.png" style="filter: invert(1); mix-blend-mode: screen;" alt="Amar Gari Logo" class="h-8 w-auto" />
+      </a>
+      <p class="text-label-md font-label-md text-on-surface-variant mt-1 ml-1">Admin Panel</p>
+    </div>
+    <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+      <p class="text-xs font-semibold text-outline uppercase tracking-widest px-4 mb-2 mt-2">Main</p>
+      <a href="../admin/dashboard.html" class="sidebar-item"><span class="material-symbols-outlined">dashboard</span>Dashboard</a>
+      <a href="admissions.html" class="sidebar-item"><span class="material-symbols-outlined">group</span>Students</a>
+      <a href="branches.html" class="sidebar-item"><span class="material-symbols-outlined">store</span>Branches</a>
+      <a href="courses.html" class="sidebar-item"><span class="material-symbols-outlined">menu_book</span>Courses</a>
+      <a href="payments.html" class="sidebar-item"><span class="material-symbols-outlined">payments</span>Payments</a>
+      <p class="text-xs font-semibold text-outline uppercase tracking-widest px-4 mb-2 mt-4">Content</p>
+      <a href="ebooks.html" class="sidebar-item"><span class="material-symbols-outlined">import_contacts</span>E-Books</a>
+      <a href="blog.html" class="sidebar-item"><span class="material-symbols-outlined">article</span>Blog</a>
+      <a href="website-images.html" class="sidebar-item"><span class="material-symbols-outlined">photo_library</span>Images</a>
+      <a href="quiz.html" class="sidebar-item"><span class="material-symbols-outlined">quiz</span>Quiz</a>
+      <p class="text-xs font-semibold text-outline uppercase tracking-widest px-4 mb-2 mt-4">Admin</p>
+      <a href="reports.html" class="sidebar-item"><span class="material-symbols-outlined">bar_chart</span>Reports</a>
+      <a href="certificates.html" class="sidebar-item"><span class="material-symbols-outlined">workspace_premium</span>Certificates</a>
+      <a href="role-permissions.html" class="sidebar-item active"><span class="material-symbols-outlined">admin_panel_settings</span>Roles</a>
+      <a href="settings.html" class="sidebar-item"><span class="material-symbols-outlined">settings</span>Settings</a>
+    </nav>
+    <div class="p-4 border-t border-outline-variant/30">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-sm">A</div>
+        <div><p class="text-sm font-semibold text-on-surface">Admin User</p><p class="text-xs text-on-surface-variant">Super Admin</p></div>
+        <button class="ml-auto text-on-surface-variant hover:text-error transition-colors"><span class="material-symbols-outlined text-lg">logout</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="ml-64 min-h-screen flex flex-col">
+
+    <!-- Top Bar -->
+    <header class="glass-panel sticky top-0 z-30 px-8 py-4 flex items-center justify-between">
+      <div>
+        <h1 class="font-headline-md text-headline-md text-on-surface">Role & Permissions</h1>
+        <p class="text-label-md font-label-md text-on-surface-variant mt-0.5">Control what each role can access and perform</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 bg-surface-container border border-outline-variant/40 rounded-full px-4 py-2">
+          <span class="material-symbols-outlined text-primary-container text-sm">lock</span>
+          <span class="text-sm text-on-surface-variant font-medium">3 roles configured</span>
+        </div>
+        <div class="w-9 h-9 rounded-full bg-surface-container border border-outline-variant/40 flex items-center justify-center relative">
+          <span class="material-symbols-outlined text-on-surface-variant text-xl">notifications</span>
+          <span class="absolute top-1 right-1 w-2 h-2 bg-primary-container rounded-full"></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-8 space-y-6 flex-1">
+
+      <!-- Info Banner -->
+      <div class="glass-panel rounded-2xl p-4 flex items-start gap-3 border-primary-container/20">
+        <span class="material-symbols-outlined text-primary-container text-xl mt-0.5">shield</span>
+        <div>
+          <p class="text-sm font-semibold text-on-surface">About Role-Based Access Control</p>
+          <p class="text-sm text-on-surface-variant mt-0.5">Changes to permissions take effect immediately. Admin permissions are fixed and cannot be modified. Branch Managers and Students can be customized as needed.</p>
+        </div>
+      </div>
+
+      <!-- Role Tabs -->
+      <div class="flex items-center gap-2">
+        <button class="role-tab active" onclick="switchRole(this,'panel-admin')">
+          <span class="material-symbols-outlined text-sm align-middle mr-1">manage_accounts</span>Admin
+        </button>
+        <button class="role-tab" onclick="switchRole(this,'panel-manager')">
+          <span class="material-symbols-outlined text-sm align-middle mr-1">supervisor_account</span>Branch Manager
+        </button>
+        <button class="role-tab" onclick="switchRole(this,'panel-student')">
+          <span class="material-symbols-outlined text-sm align-middle mr-1">school</span>Student
+        </button>
+      </div>
+
+      <!-- ======================== ADMIN PANEL ======================== -->
+      <div id="panel-admin" class="role-panel active">
+        <div class="glass-panel rounded-2xl overflow-hidden">
+          <!-- Role Header -->
+          <div class="role-header-admin border-b border-outline-variant/30 px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-primary-container/30 border border-primary-container/40 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary-container text-2xl">manage_accounts</span>
+              </div>
+              <div>
+                <h2 class="font-headline-md text-headline-md text-on-surface">Admin</h2>
+                <p class="text-sm text-on-surface-variant mt-0.5">Full system access • Cannot be modified</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="bg-primary-container/20 text-primary-container border border-primary-container/30 px-3 py-1 rounded-full text-sm font-semibold flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm">verified</span>All Permissions Granted
+              </span>
+            </div>
+          </div>
+
+          <!-- Permissions Grid -->
+          <div class="p-6">
+            <div class="grid grid-cols-2 gap-0 divide-y divide-outline-variant/20">
+
+              <!-- Students -->
+              <div class="perm-category py-4 pr-6">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="material-symbols-outlined text-on-surface-variant text-lg">group</span>
+                  <p class="text-sm font-semibold text-on-surface">Students</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Courses -->
+              <div class="perm-category py-4 pl-6">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="material-symbols-outlined text-on-surface-variant text-lg">menu_book</span>
+                  <p class="text-sm font-semibold text-on-surface">Courses</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Payments -->
+              <div class="perm-category py-4 pr-6">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="material-symbols-outlined text-on-surface-variant text-lg">payments</span>
+                  <p class="text-sm font-semibold text-on-surface">Payments</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Reports -->
+              <div class="perm-category py-4 pl-6">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="material-symbols-outlined text-on-surface-variant text-lg">bar_chart</span>
+                  <p class="text-sm font-semibold text-on-surface">Reports</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Export</span></label>
+                </div>
+              </div>
+
+              <!-- Branches -->
+              <div class="perm-category py-4 pr-6">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="material-symbols-outlined text-on-surface-variant text-lg">store</span>
+                  <p class="text-sm font-semibold text-on-surface">Branches</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- E-Books -->
+              <div class="perm-category py-4 pl-6">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="material-symbols-outlined text-on-surface-variant text-lg">import_contacts</span>
+                  <p class="text-sm font-semibold text-on-surface">E-Books</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Upload</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Quiz -->
+              <div class="perm-category py-4 pr-6">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="material-symbols-outlined text-on-surface-variant text-lg">quiz</span>
+                  <p class="text-sm font-semibold text-on-surface">Quiz</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Certificates -->
+              <div class="perm-category py-4 pl-6">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="material-symbols-outlined text-on-surface-variant text-lg">workspace_premium</span>
+                  <p class="text-sm font-semibold text-on-surface">Certificates</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Generate</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Download</span></label>
+                </div>
+              </div>
+
+              <!-- Website Images -->
+              <div class="perm-category py-4 pr-6">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="material-symbols-outlined text-on-surface-variant text-lg">photo_library</span>
+                  <p class="text-sm font-semibold text-on-surface">Website Images</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Upload</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Users -->
+              <div class="py-4 pl-6">
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="material-symbols-outlined text-on-surface-variant text-lg">manage_accounts</span>
+                  <p class="text-sm font-semibold text-on-surface">Users</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-not-allowed"><input type="checkbox" class="perm-checkbox" checked disabled /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-outline-variant/30 bg-surface-container/30 flex items-center justify-between">
+            <p class="text-sm text-on-surface-variant flex items-center gap-2"><span class="material-symbols-outlined text-sm">info</span>Admin permissions are locked and cannot be changed.</p>
+            <button disabled class="flex items-center gap-2 bg-primary-container/40 text-on-primary-container/50 px-5 py-2.5 rounded-full font-semibold text-sm cursor-not-allowed">
+              <span class="material-symbols-outlined text-base">lock</span>Locked
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================== BRANCH MANAGER PANEL ======================== -->
+      <div id="panel-manager" class="role-panel">
+        <div class="glass-panel rounded-2xl overflow-hidden">
+          <!-- Role Header -->
+          <div class="role-header-manager border-b border-outline-variant/30 px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-blue-500/20 border border-blue-500/40 flex items-center justify-center">
+                <span class="material-symbols-outlined text-blue-400 text-2xl">supervisor_account</span>
+              </div>
+              <div>
+                <h2 class="font-headline-md text-headline-md text-on-surface">Branch Manager</h2>
+                <p class="text-sm text-on-surface-variant mt-0.5">Manages branch-level operations • Customizable</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleAll('manager', true)" class="text-sm border border-outline-variant/50 text-on-surface-variant px-3 py-1.5 rounded-full hover:bg-surface-container transition-colors">Select All</button>
+              <button onclick="toggleAll('manager', false)" class="text-sm border border-outline-variant/50 text-on-surface-variant px-3 py-1.5 rounded-full hover:bg-surface-container transition-colors">Clear All</button>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="grid grid-cols-2 gap-0 divide-y divide-outline-variant/20">
+
+              <!-- Students -->
+              <div class="perm-category py-4 pr-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">group</span><p class="text-sm font-semibold text-on-surface">Students</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Courses -->
+              <div class="perm-category py-4 pl-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">menu_book</span><p class="text-sm font-semibold text-on-surface">Courses</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Payments -->
+              <div class="perm-category py-4 pr-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">payments</span><p class="text-sm font-semibold text-on-surface">Payments</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Reports -->
+              <div class="perm-category py-4 pl-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">bar_chart</span><p class="text-sm font-semibold text-on-surface">Reports</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" /><span class="text-sm text-on-surface-variant">Export</span></label>
+                </div>
+              </div>
+
+              <!-- Branches -->
+              <div class="perm-category py-4 pr-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">store</span><p class="text-sm font-semibold text-on-surface">Branches</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- E-Books -->
+              <div class="perm-category py-4 pl-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">import_contacts</span><p class="text-sm font-semibold text-on-surface">E-Books</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">Upload</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Quiz -->
+              <div class="perm-category py-4 pr-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">quiz</span><p class="text-sm font-semibold text-on-surface">Quiz</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Certificates -->
+              <div class="perm-category py-4 pl-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">workspace_premium</span><p class="text-sm font-semibold text-on-surface">Certificates</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">Generate</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">Download</span></label>
+                </div>
+              </div>
+
+              <!-- Website Images -->
+              <div class="perm-category py-4 pr-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">photo_library</span><p class="text-sm font-semibold text-on-surface">Website Images</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" /><span class="text-sm text-on-surface-variant">Upload</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Users -->
+              <div class="py-4 pl-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">manage_accounts</span><p class="text-sm font-semibold text-on-surface">Users</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" checked /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox manager-perm" /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-outline-variant/30 bg-surface-container/30 flex items-center justify-between">
+            <p class="text-sm text-on-surface-variant">Changes will apply to all Branch Manager accounts</p>
+            <button onclick="showSaved(this)" class="flex items-center gap-2 bg-blue-500 hover:bg-blue-400 text-white px-5 py-2.5 rounded-full font-semibold text-sm transition-all">
+              <span class="material-symbols-outlined text-base">save</span>Save Branch Manager Permissions
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================== STUDENT PANEL ======================== -->
+      <div id="panel-student" class="role-panel">
+        <div class="glass-panel rounded-2xl overflow-hidden">
+          <!-- Role Header -->
+          <div class="role-header-student border-b border-outline-variant/30 px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-green-500/20 border border-green-500/40 flex items-center justify-center">
+                <span class="material-symbols-outlined text-green-400 text-2xl">school</span>
+              </div>
+              <div>
+                <h2 class="font-headline-md text-headline-md text-on-surface">Student</h2>
+                <p class="text-sm text-on-surface-variant mt-0.5">Enrolled students with read-only access • Customizable</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleAll('student', true)" class="text-sm border border-outline-variant/50 text-on-surface-variant px-3 py-1.5 rounded-full hover:bg-surface-container transition-colors">Select All</button>
+              <button onclick="toggleAll('student', false)" class="text-sm border border-outline-variant/50 text-on-surface-variant px-3 py-1.5 rounded-full hover:bg-surface-container transition-colors">Clear All</button>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="grid grid-cols-2 gap-0 divide-y divide-outline-variant/20">
+
+              <!-- Students -->
+              <div class="perm-category py-4 pr-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">group</span><p class="text-sm font-semibold text-on-surface">Students</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Courses -->
+              <div class="perm-category py-4 pl-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">menu_book</span><p class="text-sm font-semibold text-on-surface">Courses</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" checked /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Payments -->
+              <div class="perm-category py-4 pr-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">payments</span><p class="text-sm font-semibold text-on-surface">Payments</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" checked /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Reports -->
+              <div class="perm-category py-4 pl-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">bar_chart</span><p class="text-sm font-semibold text-on-surface">Reports</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Export</span></label>
+                </div>
+              </div>
+
+              <!-- Branches -->
+              <div class="perm-category py-4 pr-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">store</span><p class="text-sm font-semibold text-on-surface">Branches</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" checked /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- E-Books -->
+              <div class="perm-category py-4 pl-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">import_contacts</span><p class="text-sm font-semibold text-on-surface">E-Books</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" checked /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Upload</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Quiz -->
+              <div class="perm-category py-4 pr-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">quiz</span><p class="text-sm font-semibold text-on-surface">Quiz</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" checked /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Certificates -->
+              <div class="perm-category py-4 pl-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">workspace_premium</span><p class="text-sm font-semibold text-on-surface">Certificates</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" checked /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Generate</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" checked /><span class="text-sm text-on-surface-variant">Download</span></label>
+                </div>
+              </div>
+
+              <!-- Website Images -->
+              <div class="perm-category py-4 pr-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">photo_library</span><p class="text-sm font-semibold text-on-surface">Website Images</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Upload</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+              <!-- Users -->
+              <div class="py-4 pl-6">
+                <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-on-surface-variant text-lg">manage_accounts</span><p class="text-sm font-semibold text-on-surface">Users</p></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">View</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Create</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Edit</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="perm-checkbox student-perm" /><span class="text-sm text-on-surface-variant">Delete</span></label>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="px-6 py-4 border-t border-outline-variant/30 bg-surface-container/30 flex items-center justify-between">
+            <p class="text-sm text-on-surface-variant">Changes will apply to all Student accounts</p>
+            <button onclick="showSaved(this)" class="flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white px-5 py-2.5 rounded-full font-semibold text-sm transition-all">
+              <span class="material-symbols-outlined text-base">save</span>Save Student Permissions
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden">
+    <div class="flex items-center gap-3 bg-surface-container border border-green-500/30 rounded-2xl px-5 py-3.5 shadow-lg">
+      <span class="material-symbols-outlined text-green-400">check_circle</span>
+      <p class="text-sm font-semibold text-on-surface">Permissions saved successfully!</p>
+    </div>
+  </div>
+
+  <script>
+    function switchRole(btn, panelId) {
+      document.querySelectorAll('.role-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.role-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+    function toggleAll(role, state) {
+      document.querySelectorAll('.' + role + '-perm').forEach(cb => { cb.checked = state; });
+    }
+    function showSaved(btn) {
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined text-base">check_circle</span>Saved!';
+      btn.classList.add('opacity-80');
+      const toast = document.getElementById('toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        btn.classList.remove('opacity-80');
+        toast.classList.add('hidden');
+      }, 2500);
+    }
+  </script>
+</body>
+</html>

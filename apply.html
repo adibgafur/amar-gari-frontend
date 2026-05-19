@@ -1,0 +1,310 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/><meta name="description" content="Amar Gari - Professional Driving Training Institute in Bangladesh. Learn driving safely, get license support, and practical road training.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Apply for Course - Amar Gari</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#2f3131",
+                        "outline-variant": "#4d4732",
+                        "outline": "#999077",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-variant": "#353535",
+                        "on-secondary": "#313030",
+                        "primary": "#fff6df",
+                        "surface-container": "#1f2020",
+                        "surface-container-low": "#1b1c1c",
+                        "on-primary-fixed-variant": "#544600",
+                        "tertiary-container": "#d9dada",
+                        "on-error": "#690005",
+                        "secondary-container": "#4a4949",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-bright": "#393939",
+                        "on-surface-variant": "#d0c6ab",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "primary-container": "#ffd700",
+                        "on-secondary-container": "#bab8b7",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-background": "#e4e2e1",
+                        "secondary": "#c8c6c5",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-primary-fixed": "#221b00",
+                        "on-primary": "#3a3000",
+                        "surface-container-lowest": "#0e0e0e",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-surface": "#e4e2e1",
+                        "surface": "#131313",
+                        "inverse-primary": "#705d00",
+                        "inverse-surface": "#e4e2e1",
+                        "surface-dim": "#131313",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-primary-container": "#705e00",
+                        "surface-container-highest": "#353535",
+                        "primary-fixed-dim": "#e9c400",
+                        "tertiary": "#f6f6f6",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#474646",
+                        "surface-tint": "#e9c400",
+                        "background": "#131313",
+                        "inverse-on-surface": "#303030",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-container": "#5e5f60",
+                        "primary-fixed": "#ffe16d",
+                        "surface-container-high": "#2a2a2a",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "container-max": "1280px",
+                        "section-gap": "80px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Sora"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-md": ["Sora"],
+                        "headline-lg-mobile": ["Sora"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "headline-xl": ["Sora"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e4e2e1;
+            transition: all 0.3s ease;
+        }
+        .glass-input:focus {
+            border-color: #ffd700;
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.1);
+        }
+        .glass-input::placeholder {
+            color: #999077;
+        }
+        .glow-button {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+            transform: translateY(-2px);
+        }
+        .liquid-bg {
+            background: radial-gradient(circle at top right, rgba(255, 215, 0, 0.05) 0%, transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.02) 0%, transparent 40%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col liquid-bg">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-white/5 backdrop-blur-md dark:bg-surface/5 bg-gradient-to-b from-black/20 to-transparent">
+<div class="flex justify-between items-center px-gutter py-stack-sm max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<img alt="Amar Gari Logo" class="h-10 w-10 object-contain rounded-full" src="assets/logo.png"/>
+<span class="text-headline-md font-headline-md text-primary-container">Amar Gari</span>
+</div>
+<div class="hidden md:flex gap-6">
+<a href="index.html" class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">chevron_right</span> Home</a>
+<a class="font-label-md text-label-md text-on-surface hover:text-primary-container transition-colors hover:scale-[1.02]" href="about.html">About</a>
+<a class="font-label-md text-label-md text-primary-container border-b-2 border-primary-container pb-1 transform scale-98" href="courses.html">Courses</a>
+<a class="font-label-md text-label-md text-on-surface hover:text-primary-container transition-colors hover:scale-[1.02]" href="license-services.html">Licenses</a>
+<a class="font-label-md text-label-md text-on-surface hover:text-primary-container transition-colors hover:scale-[1.02]" href="ebooks.html">E-Book</a>
+<a class="font-label-md text-label-md text-on-surface hover:text-primary-container transition-colors hover:scale-[1.02]" href="contact.html">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-2">
+<button class="p-2 text-on-surface hover:text-primary-container transition-colors"><span class="material-symbols-outlined">call</span></button>
+<button class="p-2 text-on-surface hover:text-primary-container transition-colors"><span class="material-symbols-outlined">mail</span></button>
+</div>
+<button class="hidden md:block font-label-md text-label-md text-primary-container border-[1.5px] border-primary-container px-4 py-2 rounded-full hover:bg-white/10 transition-all">Login</button>
+<button class="bg-primary-container text-on-primary-container font-label-md text-label-md px-6 py-2 rounded-full glow-button">Apply Now</button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-[100px] pb-section-gap px-margin-mobile md:px-gutter max-w-container-max mx-auto w-full">
+<!-- Page Banner -->
+<header class="relative w-full rounded-xl overflow-hidden mb-section-gap h-[300px] flex items-center justify-center glass-panel">
+<div class="absolute inset-0 z-0">
+<img alt="Start Your Driving Journey Hero Banner" class="w-full h-full object-cover opacity-20 mix-blend-overlay" data-alt="A sleek, modern automotive dashboard bathed in cinematic lighting, emphasizing a high-tech driving experience. The scene features glowing amber and gold digital dials set against deep charcoal textures, echoing a liquid minimalism aesthetic. Soft, sweeping curves of light trace the edges of the steering wheel and instrument cluster. The mood is premium, focused, and forward-looking, perfectly capturing the thrill of a professional driving journey." src="assets/images/hero-banner.png"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-transparent"></div>
+</div>
+<div class="relative z-10 text-center px-4">
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-4">Start Your <span class="text-primary-container">Driving Journey</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Join the Amar Gari Driving Training Institute and get behind the wheel with confidence. Fill out the application below to begin.</p>
+</div>
+</header>
+<!-- Application Form Section -->
+<section class="max-w-4xl mx-auto">
+<div class="glass-panel rounded-xl p-8 md:p-12 relative overflow-hidden">
+<!-- Decorative Elements -->
+<div class="absolute -top-20 -right-20 w-64 h-64 bg-primary-container/10 rounded-full blur-[80px] pointer-events-none"></div>
+<div class="absolute -bottom-20 -left-20 w-64 h-64 bg-primary-container/5 rounded-full blur-[60px] pointer-events-none"></div>
+<div class="relative z-10">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-8 border-b border-white/10 pb-4">Application Form</h2>
+<form action="#" class="space-y-8" method="POST">
+<!-- Personal Details Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="fullName">Full Name *</label>
+<input class="w-full glass-input rounded-lg px-4 py-3 font-body-md text-body-md" id="fullName" name="fullName" placeholder="Enter your full name" required="" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="phone">Phone Number *</label>
+<input class="w-full glass-input rounded-lg px-4 py-3 font-body-md text-body-md" id="phone" name="phone" placeholder="+880 1XX XXX XXXX" required="" type="tel"/>
+</div>
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="email">Email Address *</label>
+<input class="w-full glass-input rounded-lg px-4 py-3 font-body-md text-body-md" id="email" name="email" placeholder="your.email@example.com" required="" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="nid">NID / Birth Certificate Number *</label>
+<input class="w-full glass-input rounded-lg px-4 py-3 font-body-md text-body-md" id="nid" name="nid" placeholder="Enter ID number" required="" type="text"/>
+</div>
+</div>
+<!-- Address -->
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="address">Full Address *</label>
+<input class="w-full glass-input rounded-lg px-4 py-3 font-body-md text-body-md" id="address" name="address" placeholder="Enter your current residential address" required="" type="text"/>
+</div>
+<!-- Course & Branch Selection Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-white/5">
+<div class="space-y-2 relative">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="course">Select Course *</label>
+<div class="relative">
+<select class="w-full glass-input rounded-lg px-4 py-3 font-body-md text-body-md appearance-none cursor-pointer" id="course" name="course" required="">
+<option class="bg-surface text-on-surface" disabled="" selected="" value="">Choose a course...</option>
+<option class="bg-surface text-on-surface" value="basic">Basic Driving Course (1 Month)</option>
+<option class="bg-surface text-on-surface" value="pro">Professional Driver Training (3 Months)</option>
+<option class="bg-surface text-on-surface" value="crash">Crash Course (15 Days)</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 transform -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="space-y-2 relative">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="branch">Select Branch *</label>
+<div class="relative">
+<select class="w-full glass-input rounded-lg px-4 py-3 font-body-md text-body-md appearance-none cursor-pointer" id="branch" name="branch" required="">
+<option class="bg-surface text-on-surface" disabled="" selected="" value="">Choose a branch...</option>
+<option class="bg-surface text-on-surface" value="dhaka-central">Dhaka Central Branch</option>
+<option class="bg-surface text-on-surface" value="uttara">Uttara Branch</option>
+<option class="bg-surface text-on-surface" value="mirpur">Mirpur Branch</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 transform -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Document Upload -->
+<div class="space-y-2 pt-4 border-t border-white/5">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Document Upload (NID/Passport/Photo)</label>
+<div class="border-2 border-dashed border-white/20 rounded-xl p-8 text-center hover:border-primary-container/50 transition-colors cursor-pointer glass-panel relative group">
+<input class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" multiple="" type="file"/>
+<span class="material-symbols-outlined text-4xl text-primary-container mb-2 group-hover:scale-110 transition-transform">cloud_upload</span>
+<p class="font-body-md text-body-md text-on-surface">Drag and drop files here or click to browse.</p>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Supported formats: JPG, PNG, PDF (Max 5MB)</p>
+</div>
+</div>
+<!-- Payment Options & Message Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 border-t border-white/5">
+<div class="space-y-4">
+<label class="block font-label-md text-label-md text-on-surface-variant">Payment Option *</label>
+<div class="space-y-3">
+<label class="flex items-center space-x-3 cursor-pointer group p-3 glass-input rounded-lg hover:bg-white/5">
+<input class="form-radio text-primary-container bg-transparent border-white/20 focus:ring-primary-container focus:ring-offset-surface" name="payment" type="radio" value="full"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary-container transition-colors">Pay Full Amount</span>
+</label>
+<label class="flex items-center space-x-3 cursor-pointer group p-3 glass-input rounded-lg hover:bg-white/5">
+<input class="form-radio text-primary-container bg-transparent border-white/20 focus:ring-primary-container focus:ring-offset-surface" name="payment" type="radio" value="manual"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary-container transition-colors">Manual Payment (Bank/bKash)</span>
+</label>
+<label class="flex items-center space-x-3 cursor-pointer group p-3 glass-input rounded-lg hover:bg-white/5">
+<input checked="" class="form-radio text-primary-container bg-transparent border-white/20 focus:ring-primary-container focus:ring-offset-surface" name="payment" type="radio" value="later"/>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary-container transition-colors">Pay Later (During branch visit)</span>
+</label>
+</div>
+<p class="font-label-md text-label-md text-primary-container/80 italic flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-[16px]">info</span>
+                                    Online payment gateway will be added later.
+                                </p>
+</div>
+<div class="space-y-2 h-full flex flex-col">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="message">Additional Message (Optional)</label>
+<textarea class="w-full glass-input rounded-lg px-4 py-3 font-body-md text-body-md flex-grow resize-none" id="message" name="message" placeholder="Any specific requirements or questions..." rows="4"></textarea>
+</div>
+</div>
+<!-- Submit Button -->
+<div class="pt-8 text-center md:text-right">
+<button class="w-full md:w-auto bg-primary-container text-on-primary-container font-headline-md text-headline-md px-10 py-4 rounded-full glow-button inline-flex items-center justify-center gap-2" type="submit">
+                                Submit Application
+                                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest w-full border-t border-white/5 flat no shadows">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-stack-lg px-gutter py-section-gap max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-4 mb-8">
+<span class="text-headline-md font-headline-md text-primary-container">Amar Gari</span>
+</div>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:text-primary-container underline transition-all" href="#">Quick Links</a>
+</div>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:text-primary-container underline transition-all" href="courses.html">Courses</a>
+</div>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:text-primary-container underline transition-all" href="#">Services</a>
+</div>
+<div class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:text-primary-container underline transition-all" href="#">Contact Us</a>
+</div>
+<div class="col-span-1 md:col-span-4 mt-8 pt-8 border-t border-white/5 text-center">
+<p class="font-body-md text-body-md text-primary-container">© 2024 Amar Gari Driving Training Institute. All rights reserved.</p>
+</div>
+</div>
+</footer>
+</body></html>

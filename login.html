@@ -1,0 +1,230 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/><meta name="description" content="Amar Gari - Professional Driving Training Institute in Bangladesh. Learn driving safely, get license support, and practical road training.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - Amar Gari</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#2f3131",
+                        "outline-variant": "#4d4732",
+                        "outline": "#999077",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-variant": "#353535",
+                        "on-secondary": "#313030",
+                        "primary": "#fff6df",
+                        "surface-container": "#1f2020",
+                        "surface-container-low": "#1b1c1c",
+                        "on-primary-fixed-variant": "#544600",
+                        "tertiary-container": "#d9dada",
+                        "on-error": "#690005",
+                        "secondary-container": "#4a4949",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-bright": "#393939",
+                        "on-surface-variant": "#d0c6ab",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "primary-container": "#ffd700",
+                        "on-secondary-container": "#bab8b7",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-background": "#e4e2e1",
+                        "secondary": "#c8c6c5",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-primary-fixed": "#221b00",
+                        "on-primary": "#3a3000",
+                        "surface-container-lowest": "#0e0e0e",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-surface": "#e4e2e1",
+                        "surface": "#131313",
+                        "inverse-primary": "#705d00",
+                        "inverse-surface": "#e4e2e1",
+                        "surface-dim": "#131313",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-primary-container": "#705e00",
+                        "surface-container-highest": "#353535",
+                        "primary-fixed-dim": "#e9c400",
+                        "tertiary": "#f6f6f6",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#474646",
+                        "surface-tint": "#e9c400",
+                        "background": "#131313",
+                        "inverse-on-surface": "#303030",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-container": "#5e5f60",
+                        "primary-fixed": "#ffe16d",
+                        "surface-container-high": "#2a2a2a",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "container-max": "1280px",
+                        "section-gap": "80px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Sora"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-md": ["Sora"],
+                        "headline-lg-mobile": ["Sora"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "headline-xl": ["Sora"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>.glass-panel {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3)
+    }
+.input-glass {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease
+    }
+.input-glass:focus {
+    border-color: #ffd700;
+    outline: none;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.1)
+    }
+.btn-glow {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+    transition: all 0.3s ease
+    }
+.btn-glow:hover {
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+    transform: translatey(-2px)
+    }
+.bg-img-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBT8edht7PKu7kap1NAm5KifBqE4fV_quQsb8M-DgPfMPRHewMK1HIAkcq1XJatACi-DSJxuNpBr-15kZK9V5MKpiAkMoznaoielBJb6asJRQNm9T7nc6FHJD1YcrU3rWfiMAzquKWoBURRZ0yD7ewavdznby1G5jT5iaAQy1T1ynMILkfybn1hja1T7qWJbZxxo17eM1hQCL3wFHAwu0rSfj9nBgx2d-g_wLFCAdE-Toucxpgl7SIGkVwj47d5vOqvLC2Ox7bvX0k);
+    background-size: cover;
+    background-position: center;
+    filter: blur(8px) brightness(0.3);
+    z-index: -1
+    }</style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex items-center justify-center relative overflow-hidden">
+<!-- Background Image -->
+<div class="bg-img-overlay" data-alt="A highly blurred, cinematic shot of a high-performance sports car interior at night. The dashboard subtly glows with amber and white instrumentation. The overall tone is dark, moody, and luxurious, fitting a premium automotive aesthetic. The deep charcoal shadows perfectly contrast with subtle, liquid-like reflections of streetlights on the car's interior surfaces."></div>
+<!-- Login Container -->
+<main class="w-full max-w-md px-margin-mobile md:px-0 z-10 relative">
+<div class="glass-panel rounded-xl p-stack-lg flex flex-col items-center">
+<!-- Logo -->
+<div class="mb-stack-lg w-24 h-24 rounded-full overflow-hidden border-2 border-primary-container/50 shadow-[0_0_20px_rgba(255,215,0,0.2)]">
+<img alt="Amar Gari Logo" class="w-full h-full object-cover" src="assets/logo.png"/>
+</div>
+<h1 class="font-headline-lg md:font-headline-lg-mobile text-headline-lg md:text-headline-lg-mobile text-on-surface mb-stack-sm text-center">Welcome Back</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-section-gap text-center max-w-[280px]">Access your Amar Gari dashboard to manage your journey.</p>
+<form class="w-full flex flex-col gap-stack-md">
+<!-- Role Selection -->
+<div class="flex bg-surface-container-low rounded-lg p-1 border border-outline-variant/30 mb-stack-sm">
+<button class="flex-1 py-2 font-label-md text-label-md rounded-md bg-primary-container text-on-primary-container shadow-sm transition-all text-center" type="button">Student</button>
+<button class="flex-1 py-2 font-label-md text-label-md rounded-md text-on-surface-variant hover:text-on-surface transition-all text-center" type="button">Manager</button>
+<button class="flex-1 py-2 font-label-md text-label-md rounded-md text-on-surface-variant hover:text-on-surface transition-all text-center" type="button">Admin</button>
+</div>
+<!-- Input Fields -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant ml-1" for="email">Email or Phone</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant z-10">person</span>
+<input class="input-glass w-full rounded-lg py-3 pl-10 pr-4 font-body-md text-body-md text-on-surface placeholder-on-surface-variant/50 focus:ring-0" id="email" placeholder="Enter your credentials" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center ml-1">
+<label class="font-label-md text-label-md text-on-surface-variant" for="password">Password</label>
+<a class="font-label-md text-label-md text-primary-container hover:underline hover:text-primary-fixed transition-colors" href="#">Forgot Password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant z-10">lock</span>
+<input class="input-glass w-full rounded-lg py-3 pl-10 pr-10 font-body-md text-body-md text-on-surface placeholder-on-surface-variant/50 focus:ring-0" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface focus:outline-none" type="button">
+<span class="material-symbols-outlined">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Action Button -->
+<button class="mt-stack-sm w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-4 rounded-full btn-glow flex justify-center items-center gap-2" type="submit">
+<span>Login</span>
+<span class="material-symbols-outlined text-xl">login</span>
+</button>
+</form>
+<div class="mt-stack-lg pt-stack-md w-full border-t border-outline-variant/30 text-center">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-colors inline-flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+                    Back to Home
+                </a>
+</div>
+</div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    const roleBtns = document.querySelectorAll('button[type="button"]');
+    let selectedRole = 'student';
+    
+    roleBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            roleBtns.forEach(b => {
+                b.className = 'flex-1 py-2 font-label-md text-label-md rounded-md text-on-surface-variant hover:text-on-surface transition-all text-center';
+            });
+            this.className = 'flex-1 py-2 font-label-md text-label-md rounded-md bg-primary-container text-on-primary-container shadow-sm transition-all text-center';
+            selectedRole = this.textContent.trim().toLowerCase();
+        });
+    });
+    
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const redirectMap = {
+                'student': 'student/dashboard.html',
+                'manager': 'branch/dashboard.html',
+                'admin': 'admin/dashboard.html'
+            };
+            window.location.href = redirectMap[selectedRole] || 'student/dashboard.html';
+        });
+    }
+    
+    // Back to home link
+    const backLink = document.querySelector('a[href="#"]');
+    if (backLink && backLink.textContent.includes('Back to Home')) {
+        backLink.href = 'index.html';
+    }
+});
+</script>
+</body></html>

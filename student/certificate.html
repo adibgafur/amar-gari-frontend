@@ -1,0 +1,496 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Certificates – Amar Gari Student Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Hanken+Grotesk:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: { extend: {
+        "colors": { "on-tertiary": "#2f3131","outline-variant": "#4d4732","outline": "#999077","secondary-fixed": "#e5e2e1","surface-variant": "#353535","on-secondary": "#313030","primary": "#fff6df","surface-container": "#1f2020","surface-container-low": "#1b1c1c","on-primary-fixed-variant": "#544600","tertiary-container": "#d9dada","on-error": "#690005","secondary-container": "#4a4949","on-tertiary-fixed": "#1a1c1c","surface-bright": "#393939","on-surface-variant": "#d0c6ab","on-tertiary-fixed-variant": "#454747","primary-container": "#ffd700","on-secondary-container": "#bab8b7","secondary-fixed-dim": "#c8c6c5","on-background": "#e4e2e1","secondary": "#c8c6c5","on-secondary-fixed": "#1c1b1b","on-primary-fixed": "#221b00","on-primary": "#3a3000","surface-container-lowest": "#0e0e0e","tertiary-fixed-dim": "#c6c6c7","on-surface": "#e4e2e1","surface": "#131313","inverse-primary": "#705d00","inverse-surface": "#e4e2e1","surface-dim": "#131313","tertiary-fixed": "#e2e2e2","on-primary-container": "#705e00","surface-container-highest": "#353535","primary-fixed-dim": "#e9c400","tertiary": "#f6f6f6","error-container": "#93000a","on-secondary-fixed-variant": "#474646","surface-tint": "#e9c400","background": "#131313","inverse-on-surface": "#303030","on-error-container": "#ffdad6","on-tertiary-container": "#5e5f60","primary-fixed": "#ffe16d","surface-container-high": "#2a2a2a","error": "#ffb4ab" },
+        "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px","2xl": "1.5rem"},
+        "spacing": {"stack-sm": "8px","gutter": "24px","margin-mobile": "20px","container-max": "1280px","section-gap": "80px","stack-md": "16px","stack-lg": "32px"},
+        "fontFamily": {"headline-lg": ["Sora"],"body-md": ["Hanken Grotesk"],"headline-md": ["Sora"],"headline-lg-mobile": ["Sora"],"body-lg": ["Hanken Grotesk"],"label-md": ["Hanken Grotesk"],"headline-xl": ["Sora"]},
+        "fontSize": {"headline-lg": ["32px", {"lineHeight": "1.2","fontWeight": "700"}],"body-md": ["16px", {"lineHeight": "1.6","fontWeight": "400"}],"headline-md": ["24px", {"lineHeight": "1.3","fontWeight": "600"}],"headline-lg-mobile": ["28px", {"lineHeight": "1.2","fontWeight": "700"}],"body-lg": ["18px", {"lineHeight": "1.6","fontWeight": "400"}],"label-md": ["14px", {"lineHeight": "1.2","letterSpacing": "0.05em","fontWeight": "600"}],"headline-xl": ["48px", {"lineHeight": "1.1","letterSpacing": "-0.02em","fontWeight": "700"}]}
+      }}
+    }
+  </script>
+  <style>
+    .glass-panel { background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+    .glass-modal { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+    .yellow-glow { box-shadow: 0 0 20px rgba(255,215,0,0.2); }
+    .yellow-glow-hover:hover { box-shadow: 0 0 25px rgba(255,215,0,0.3); }
+    .liquid-bg { background: radial-gradient(circle at top right,rgba(255,215,0,0.05) 0%,transparent 40%),radial-gradient(circle at bottom left,rgba(255,215,0,0.03) 0%,transparent 40%); }
+    .sidebar-link { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 12px; color: #d0c6ab; font-family: 'Hanken Grotesk', sans-serif; font-size: 14px; font-weight: 500; transition: all 0.2s; cursor: pointer; text-decoration: none; }
+    .sidebar-link:hover { background: rgba(255,255,255,0.07); color: #e4e2e1; }
+    .sidebar-link.active { background: rgba(255,215,0,0.15); color: #ffd700; }
+    .sidebar-link.active .material-symbols-outlined { color: #ffd700; }
+    .material-symbols-outlined { font-size: 20px; }
+    ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: #1f2020; } ::-webkit-scrollbar-thumb { background: #353535; border-radius: 3px; }
+
+    /* Certificate Design */
+    .certificate-paper {
+      background: linear-gradient(135deg, #fefce8 0%, #fef9c3 50%, #fefce8 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .certificate-paper::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 2px solid #b45309;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .certificate-paper::after {
+      content: '';
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(180,83,9,0.4);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .cert-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.04;
+      font-size: 120px;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      color: #92400e;
+      pointer-events: none;
+      transform: rotate(-30deg);
+    }
+    .cert-corner {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+    }
+    .cert-corner svg { width: 100%; height: 100%; }
+
+    /* FAQ Accordion */
+    .faq-item { border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .faq-question { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; cursor: pointer; }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .faq-answer.open { max-height: 200px; }
+    .faq-icon { transition: transform 0.3s; flex-shrink: 0; }
+    .faq-icon.open { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md liquid-bg min-h-screen">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed top-0 left-0 h-full w-64 z-40 flex flex-col" style="background: #0e0e0e; border-right: 1px solid rgba(255,255,255,0.07);">
+    <div class="flex items-center gap-3 px-5 py-5 border-b" style="border-color: rgba(255,255,255,0.07);">
+      <img src="../assets/logo.png" style="filter: invert(1); mix-blend-mode: screen; height: 32px; width: auto;" alt="Amar Gari Logo" />
+    </div>
+    <div class="flex items-center gap-3 px-5 py-4 border-b" style="border-color: rgba(255,255,255,0.07);">
+      <div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center flex-shrink-0">
+        <span class="text-on-primary-container font-bold text-sm">RI</span>
+      </div>
+      <div class="min-w-0">
+        <p class="text-on-surface text-sm font-semibold truncate">Rakibul Islam</p>
+        <p class="text-on-surface-variant text-xs">Student</p>
+      </div>
+    </div>
+    <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+      <a href="dashboard.html" class="sidebar-link"><span class="material-symbols-outlined">dashboard</span> Dashboard</a>
+      <a href="my-courses.html" class="sidebar-link"><span class="material-symbols-outlined">school</span> My Courses</a>
+      <a href="payments.html" class="sidebar-link"><span class="material-symbols-outlined">payments</span> Payment History</a>
+      <a href="ebooks.html" class="sidebar-link"><span class="material-symbols-outlined">menu_book</span> E-Books</a>
+      <a href="exam.html" class="sidebar-link"><span class="material-symbols-outlined">quiz</span> Exam</a>
+      <a href="certificate.html" class="sidebar-link active"><span class="material-symbols-outlined">workspace_premium</span> Certificate</a>
+      <a href="profile.html" class="sidebar-link"><span class="material-symbols-outlined">manage_accounts</span> Profile</a>
+    </nav>
+    <div class="px-3 py-4 border-t" style="border-color: rgba(255,255,255,0.07);">
+      <a href="../index.html" class="sidebar-link hover:bg-red-900/20">
+        <span class="material-symbols-outlined" style="color: #ffb4ab;">logout</span> Logout
+      </a>
+    </div>
+  </aside>
+
+  <div id="overlay" class="fixed inset-0 bg-black/60 z-30 hidden md:hidden" onclick="toggleSidebar()"></div>
+
+  <main class="md:ml-64 min-h-screen pb-24 md:pb-0">
+
+    <!-- Mobile Top Bar -->
+    <div class="md:hidden flex items-center justify-between px-4 py-4 sticky top-0 z-20" style="background: #0e0e0e; border-bottom: 1px solid rgba(255,255,255,0.07);">
+      <button onclick="toggleSidebar()" class="text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size:24px;">menu</span>
+      </button>
+      <img src="../assets/logo.png" style="filter: invert(1); mix-blend-mode: screen; height: 28px;" alt="Amar Gari" />
+      <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center">
+        <span class="text-on-primary-container font-bold text-xs">RI</span>
+      </div>
+    </div>
+
+    <div class="px-4 md:px-8 py-6 md:py-8 max-w-5xl mx-auto">
+
+      <!-- Page Header -->
+      <div class="mb-8">
+        <div class="flex items-center gap-3 mb-1">
+          <span class="material-symbols-outlined text-primary-container" style="font-size:28px;">workspace_premium</span>
+          <h1 class="font-headline-md text-headline-md text-on-surface">My Certificates</h1>
+        </div>
+        <p class="text-on-surface-variant text-sm ml-10">Download and verify your official Amar Gari completion certificates.</p>
+      </div>
+
+      <!-- ===== Ready Certificate Card ===== -->
+      <div class="glass-panel rounded-2xl p-6 mb-6" style="border-color: rgba(74,222,128,0.25);">
+        <div class="flex flex-col lg:flex-row gap-6">
+          <!-- Info -->
+          <div class="flex-1">
+            <div class="flex items-start gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 yellow-glow" style="background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,215,0,0.08)); border: 1px solid rgba(255,215,0,0.3);">
+                <span class="material-symbols-outlined text-primary-container" style="font-size:28px;">workspace_premium</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap mb-1">
+                  <h2 class="text-on-surface font-semibold text-lg">Basic Car Driving Course</h2>
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold" style="background:rgba(74,222,128,0.2); color:#4ade80;">
+                    <span class="material-symbols-outlined" style="font-size:12px;">verified</span> Certificate Ready
+                  </span>
+                </div>
+                <p class="text-on-surface-variant text-sm">30-day comprehensive car driving program</p>
+              </div>
+            </div>
+
+            <!-- Details Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
+              <div class="p-3 rounded-xl" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+                <p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider mb-1">Certificate No.</p>
+                <p class="text-primary-container font-mono font-bold text-sm">AG-CERT-2024-1042</p>
+              </div>
+              <div class="p-3 rounded-xl" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+                <p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider mb-1">Issue Date</p>
+                <p class="text-on-surface font-semibold text-sm">November 2024</p>
+              </div>
+              <div class="p-3 rounded-xl" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+                <p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider mb-1">Final Score</p>
+                <p class="text-on-surface font-semibold text-sm">88% · Excellent</p>
+              </div>
+              <div class="p-3 rounded-xl" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+                <p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider mb-1">Instructor</p>
+                <p class="text-on-surface font-semibold text-sm">Mr. Rafiq Ahmed</p>
+              </div>
+              <div class="p-3 rounded-xl" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+                <p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider mb-1">Validity</p>
+                <p class="text-on-surface font-semibold text-sm">Lifetime</p>
+              </div>
+              <div class="p-3 rounded-xl" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+                <p class="text-on-surface-variant text-xs font-semibold uppercase tracking-wider mb-1">Status</p>
+                <p style="color:#4ade80;" class="font-semibold text-sm">✓ Verified</p>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap gap-3">
+              <button onclick="downloadCert()" class="flex items-center gap-2 bg-primary-container text-on-primary-container font-semibold px-6 py-2.5 rounded-full yellow-glow hover:brightness-110 transition-all text-sm">
+                <span class="material-symbols-outlined" style="font-size:18px;">download</span> Download Certificate
+              </button>
+              <a href="../certificate-verify.html" class="flex items-center gap-2 border border-primary-container text-primary-container font-semibold px-6 py-2.5 rounded-full hover:bg-white/5 transition-all text-sm">
+                <span class="material-symbols-outlined" style="font-size:18px;">verified_user</span> Verify Certificate
+              </a>
+              <button onclick="shareCert()" class="flex items-center gap-2 border border-outline-variant text-on-surface-variant font-semibold px-5 py-2.5 rounded-full hover:bg-white/5 transition-all text-sm">
+                <span class="material-symbols-outlined" style="font-size:18px;">share</span> Share
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Certificate Preview ===== -->
+      <div class="mb-8">
+        <div class="flex items-center gap-2 mb-4">
+          <h2 class="font-semibold text-on-surface">Certificate Preview</h2>
+          <span class="text-on-surface-variant text-xs px-2 py-0.5 rounded-full" style="background:rgba(255,255,255,0.06);">Preview Only</span>
+        </div>
+        
+        <!-- Certificate Paper -->
+        <div class="certificate-paper rounded-2xl p-8 md:p-12 shadow-2xl overflow-hidden relative" style="min-height: 420px;">
+          <!-- Watermark -->
+          <div class="cert-watermark">AG</div>
+
+          <!-- Corner Ornaments -->
+          <div class="cert-corner" style="top:20px; left:20px;">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 4 L20 4 L4 20 Z" fill="#92400e" opacity="0.4"/>
+              <path d="M4 4 L4 56" stroke="#92400e" stroke-width="1" opacity="0.3"/>
+              <path d="M4 4 L56 4" stroke="#92400e" stroke-width="1" opacity="0.3"/>
+              <circle cx="4" cy="4" r="3" fill="#92400e" opacity="0.5"/>
+            </svg>
+          </div>
+          <div class="cert-corner" style="top:20px; right:20px; transform:scaleX(-1);">
+            <svg viewBox="0 0 60 60" fill="none"><path d="M4 4 L20 4 L4 20 Z" fill="#92400e" opacity="0.4"/><path d="M4 4 L4 56" stroke="#92400e" stroke-width="1" opacity="0.3"/><path d="M4 4 L56 4" stroke="#92400e" stroke-width="1" opacity="0.3"/><circle cx="4" cy="4" r="3" fill="#92400e" opacity="0.5"/></svg>
+          </div>
+          <div class="cert-corner" style="bottom:20px; left:20px; transform:scaleY(-1);">
+            <svg viewBox="0 0 60 60" fill="none"><path d="M4 4 L20 4 L4 20 Z" fill="#92400e" opacity="0.4"/><path d="M4 4 L4 56" stroke="#92400e" stroke-width="1" opacity="0.3"/><path d="M4 4 L56 4" stroke="#92400e" stroke-width="1" opacity="0.3"/><circle cx="4" cy="4" r="3" fill="#92400e" opacity="0.5"/></svg>
+          </div>
+          <div class="cert-corner" style="bottom:20px; right:20px; transform:scale(-1);">
+            <svg viewBox="0 0 60 60" fill="none"><path d="M4 4 L20 4 L4 20 Z" fill="#92400e" opacity="0.4"/><path d="M4 4 L4 56" stroke="#92400e" stroke-width="1" opacity="0.3"/><path d="M4 4 L56 4" stroke="#92400e" stroke-width="1" opacity="0.3"/><circle cx="4" cy="4" r="3" fill="#92400e" opacity="0.5"/></svg>
+          </div>
+
+          <!-- Content -->
+          <div class="relative z-10 text-center">
+            <!-- Header -->
+            <div class="mb-3">
+              <p class="text-amber-800 text-xs font-semibold uppercase tracking-widest mb-1" style="font-family:'Hanken Grotesk',sans-serif;">The Official Driving School of Bangladesh</p>
+              <h1 class="text-amber-900 font-bold" style="font-family:'Sora',sans-serif; font-size: clamp(20px, 4vw, 32px); letter-spacing:-0.02em;">আমার গাড়ি</h1>
+              <p class="text-amber-700 text-sm tracking-widest font-semibold" style="font-family:'Hanken Grotesk',sans-serif;">AMAR GARI DRIVING SCHOOL</p>
+            </div>
+
+            <!-- Divider -->
+            <div class="flex items-center justify-center gap-3 mb-4">
+              <div class="h-px flex-1 max-w-xs" style="background: linear-gradient(to right, transparent, #92400e, transparent);"></div>
+              <span style="color:#b45309; font-size:18px;">✦</span>
+              <div class="h-px flex-1 max-w-xs" style="background: linear-gradient(to right, transparent, #92400e, transparent);"></div>
+            </div>
+
+            <!-- Title -->
+            <p class="text-amber-800 text-sm uppercase tracking-widest mb-2" style="font-family:'Hanken Grotesk',sans-serif;">This is to certify that</p>
+            <h2 class="text-amber-900 mb-1" style="font-family:'Playfair Display',serif; font-size: clamp(24px, 5vw, 40px); font-style:italic; font-weight:700;">Rakibul Islam</h2>
+            <div class="w-48 h-0.5 mx-auto mb-4" style="background: #b45309; opacity: 0.5;"></div>
+            <p class="text-amber-800 text-sm mb-2" style="font-family:'Hanken Grotesk',sans-serif;">has successfully completed</p>
+            <h3 class="text-amber-900 font-bold mb-1" style="font-family:'Sora',sans-serif; font-size: clamp(16px, 3vw, 22px);">Basic Car Driving Course</h3>
+            <p class="text-amber-700 text-xs mb-6" style="font-family:'Hanken Grotesk',sans-serif;">with an overall score of <strong>88%</strong> · Issued: November 2024</p>
+
+            <!-- Divider -->
+            <div class="flex items-center justify-center gap-3 mb-5">
+              <div class="h-px flex-1 max-w-xs" style="background: linear-gradient(to right, transparent, #92400e, transparent);"></div>
+              <span style="color:#b45309; font-size:14px;">✦</span>
+              <div class="h-px flex-1 max-w-xs" style="background: linear-gradient(to right, transparent, #92400e, transparent);"></div>
+            </div>
+
+            <!-- Signatures -->
+            <div class="flex justify-around items-end gap-4">
+              <div class="text-center">
+                <div class="w-28 h-8 mb-1 mx-auto" style="border-bottom: 1.5px solid #b45309;"></div>
+                <p class="text-amber-800 text-xs font-semibold" style="font-family:'Hanken Grotesk',sans-serif;">Course Instructor</p>
+                <p class="text-amber-700 text-xs" style="font-family:'Hanken Grotesk',sans-serif;">Mr. Rafiq Ahmed</p>
+              </div>
+              <div class="text-center">
+                <div class="w-14 h-14 mx-auto mb-1 rounded-full flex items-center justify-center" style="background:rgba(180,83,9,0.1); border: 2px solid rgba(180,83,9,0.3);">
+                  <span style="color:#92400e; font-size:10px; font-family:Sora; font-weight:700; line-height:1.2;">OFFICIAL<br>SEAL</span>
+                </div>
+                <p class="text-amber-700 text-xs font-mono" style="font-family:'Hanken Grotesk',sans-serif;">AG-CERT-2024-1042</p>
+              </div>
+              <div class="text-center">
+                <div class="w-28 h-8 mb-1 mx-auto" style="border-bottom: 1.5px solid #b45309;"></div>
+                <p class="text-amber-800 text-xs font-semibold" style="font-family:'Hanken Grotesk',sans-serif;">School Director</p>
+                <p class="text-amber-700 text-xs" style="font-family:'Hanken Grotesk',sans-serif;">Amar Gari Management</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="text-on-surface-variant text-xs text-center mt-3">
+          <span class="material-symbols-outlined align-middle mr-1" style="font-size:12px;">info</span>
+          This is a visual preview. Download the official PDF for the full-resolution certificate.
+        </p>
+      </div>
+
+      <!-- ===== Pending Certificates ===== -->
+      <div class="glass-panel rounded-2xl p-6 mb-8">
+        <h2 class="font-semibold text-on-surface mb-4 flex items-center gap-2">
+          <span class="material-symbols-outlined text-on-surface-variant" style="font-size:20px;">pending</span>
+          Certificates In Progress
+        </h2>
+        <div class="space-y-3">
+          <!-- Pending 1 -->
+          <div class="flex items-center gap-4 p-4 rounded-xl" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(255,215,0,0.1);">
+              <span class="material-symbols-outlined text-primary-container" style="font-size:20px;">directions_car</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-on-surface font-medium text-sm">Advanced Driving Course</p>
+              <p class="text-on-surface-variant text-xs">Course progress: 60% complete</p>
+            </div>
+            <div class="text-right flex-shrink-0">
+              <div class="w-24 h-1.5 rounded-full mb-1" style="background:rgba(255,255,255,0.1);">
+                <div class="h-1.5 rounded-full bg-primary-container" style="width:60%;"></div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold" style="background:rgba(255,215,0,0.12); color:#ffd700;">In Progress</span>
+            </div>
+          </div>
+          <!-- Pending 2 -->
+          <div class="flex items-center gap-4 p-4 rounded-xl" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(255,215,0,0.1);">
+              <span class="material-symbols-outlined text-primary-container" style="font-size:20px;">nights_stay</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-on-surface font-medium text-sm">Night Driving Module</p>
+              <p class="text-on-surface-variant text-xs">Course not yet started</p>
+            </div>
+            <div class="text-right flex-shrink-0">
+              <div class="w-24 h-1.5 rounded-full mb-1" style="background:rgba(255,255,255,0.1);">
+                <div class="h-1.5 rounded-full bg-primary-container" style="width:0%;"></div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold" style="background:rgba(255,255,255,0.08); color:#d0c6ab;">Not Started</span>
+            </div>
+          </div>
+          <!-- Pending 3 - Exam Required -->
+          <div class="flex items-center gap-4 p-4 rounded-xl" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(255,180,171,0.1);">
+              <span class="material-symbols-outlined" style="font-size:20px; color:#ffb4ab;">quiz</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-on-surface font-medium text-sm">Road Safety Knowledge Test</p>
+              <p class="text-on-surface-variant text-xs">Exam required – score 70% to unlock certificate</p>
+            </div>
+            <a href="exam.html" class="flex items-center gap-1 text-primary-container text-xs font-semibold hover:underline flex-shrink-0">
+              Take Exam <span class="material-symbols-outlined" style="font-size:12px;">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Certificate FAQ ===== -->
+      <div class="glass-panel rounded-2xl p-6">
+        <h2 class="font-semibold text-on-surface mb-5 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary-container" style="font-size:20px;">help</span>
+          Frequently Asked Questions
+        </h2>
+        <div class="space-y-0">
+
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              <p class="text-on-surface text-sm font-medium">Is the Amar Gari certificate recognised officially?</p>
+              <span class="material-symbols-outlined text-on-surface-variant faq-icon" style="font-size:18px;">expand_more</span>
+            </div>
+            <div class="faq-answer pb-4">
+              <p class="text-on-surface-variant text-sm">Yes. Amar Gari certificates are issued by a registered driving school and are accepted by BRTA (Bangladesh Road Transport Authority) as proof of professional driving training. They support your application for a government driving licence.</p>
+            </div>
+          </div>
+
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              <p class="text-on-surface text-sm font-medium">How do I verify my certificate is authentic?</p>
+              <span class="material-symbols-outlined text-on-surface-variant faq-icon" style="font-size:18px;">expand_more</span>
+            </div>
+            <div class="faq-answer pb-4">
+              <p class="text-on-surface-variant text-sm">Every certificate has a unique ID (e.g., AG-CERT-2024-1042). Visit our <a href="../certificate-verify.html" class="text-primary-container hover:underline">Certificate Verification page</a> and enter the ID to confirm its authenticity. QR codes on printed certificates also link to the verification portal.</p>
+            </div>
+          </div>
+
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              <p class="text-on-surface text-sm font-medium">How long does a certificate remain valid?</p>
+              <span class="material-symbols-outlined text-on-surface-variant faq-icon" style="font-size:18px;">expand_more</span>
+            </div>
+            <div class="faq-answer pb-4">
+              <p class="text-on-surface-variant text-sm">Completion certificates are issued for a lifetime and do not expire. They confirm that you completed the specific training programme as of the date shown. Your government driving licence, however, requires renewal through BRTA as per national regulations.</p>
+            </div>
+          </div>
+
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              <p class="text-on-surface text-sm font-medium">What if I lose my certificate PDF?</p>
+              <span class="material-symbols-outlined text-on-surface-variant faq-icon" style="font-size:18px;">expand_more</span>
+            </div>
+            <div class="faq-answer pb-4">
+              <p class="text-on-surface-variant text-sm">You can re-download your certificate at any time from this page using the 'Download Certificate' button. Your certificate is permanently stored in your student account. If you face any issues, contact our support team at <a href="mailto:support@amargari.com.bd" class="text-primary-container hover:underline">support@amargari.com.bd</a>.</p>
+            </div>
+          </div>
+
+          <div class="faq-item" onclick="toggleFaq(this)" style="border-bottom:none;">
+            <div class="faq-question">
+              <p class="text-on-surface text-sm font-medium">When is my certificate issued after course completion?</p>
+              <span class="material-symbols-outlined text-on-surface-variant faq-icon" style="font-size:18px;">expand_more</span>
+            </div>
+            <div class="faq-answer pb-4">
+              <p class="text-on-surface-variant text-sm">Certificates are generated automatically within 24–48 hours after all the following requirements are met: all course sessions attended, exam passed (minimum 60%), and full payment cleared. You will receive a notification in your dashboard when the certificate is ready.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 px-2 py-2" style="background: #0e0e0e; border-top: 1px solid rgba(255,255,255,0.07);">
+    <div class="flex items-center justify-around">
+      <a href="dashboard.html" class="flex flex-col items-center gap-0.5 p-2 text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size:22px;">dashboard</span>
+        <span class="text-xs">Home</span>
+      </a>
+      <a href="my-courses.html" class="flex flex-col items-center gap-0.5 p-2 text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size:22px;">school</span>
+        <span class="text-xs">Courses</span>
+      </a>
+      <a href="payments.html" class="flex flex-col items-center gap-0.5 p-2 text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size:22px;">payments</span>
+        <span class="text-xs">Payments</span>
+      </a>
+      <a href="exam.html" class="flex flex-col items-center gap-0.5 p-2 text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined" style="font-size:22px;">quiz</span>
+        <span class="text-xs">Exam</span>
+      </a>
+      <a href="certificate.html" class="flex flex-col items-center gap-0.5 p-2" style="color:#ffd700;">
+        <span class="material-symbols-outlined" style="font-size:22px; color:#ffd700;">workspace_premium</span>
+        <span class="text-xs">Cert</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('overlay');
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+    if (window.innerWidth < 768) document.getElementById('sidebar').classList.add('-translate-x-full');
+
+    function downloadCert() {
+      const btn = event.currentTarget;
+      const origHTML = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:18px; animation:spin 1s linear infinite;">autorenew</span> Preparing...';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = origHTML;
+        btn.disabled = false;
+        alert('Your certificate PDF is ready! In the live app, it would download automatically.');
+      }, 2000);
+    }
+
+    function shareCert() {
+      const certId = 'AG-CERT-2024-1042';
+      const text = `I've successfully completed the Basic Car Driving Course at Amar Gari Driving School! Certificate ID: ${certId}`;
+      if (navigator.share) {
+        navigator.share({ title: 'My Amar Gari Certificate', text });
+      } else {
+        navigator.clipboard.writeText(text);
+        alert('Certificate details copied to clipboard!');
+      }
+    }
+
+    function toggleFaq(item) {
+      const answer = item.querySelector('.faq-answer');
+      const icon = item.querySelector('.faq-icon');
+      const isOpen = answer.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+      document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('open'));
+      if (!isOpen) {
+        answer.classList.add('open');
+        icon.classList.add('open');
+      }
+    }
+
+    // Animate certificate circle on load
+    window.addEventListener('load', () => {
+      const circle = document.getElementById('score-circle');
+    });
+  </script>
+</body>
+</html>

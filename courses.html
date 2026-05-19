@@ -1,0 +1,289 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="description" content="Amar Gari - Browse all driving courses including basic, advanced and license preparation courses in Bangladesh.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Courses - Amar Gari Driving Training Institute</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Sora:wght@600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "on-tertiary": "#2f3131","outline-variant": "#4d4732","outline": "#999077","secondary-fixed": "#e5e2e1","surface-variant": "#353535","on-secondary": "#313030","primary": "#fff6df","surface-container": "#1f2020","surface-container-low": "#1b1c1c","on-primary-fixed-variant": "#544600","tertiary-container": "#d9dada","on-error": "#690005","secondary-container": "#4a4949","on-tertiary-fixed": "#1a1c1c","surface-bright": "#393939","on-surface-variant": "#d0c6ab","on-tertiary-fixed-variant": "#454747","primary-container": "#ffd700","on-secondary-container": "#bab8b7","secondary-fixed-dim": "#c8c6c5","on-background": "#e4e2e1","secondary": "#c8c6c5","on-secondary-fixed": "#1c1b1b","on-primary-fixed": "#221b00","on-primary": "#3a3000","surface-container-lowest": "#0e0e0e","tertiary-fixed-dim": "#c6c6c7","on-surface": "#e4e2e1","surface": "#131313","inverse-primary": "#705d00","inverse-surface": "#e4e2e1","surface-dim": "#131313","tertiary-fixed": "#e2e2e2","on-primary-container": "#705e00","surface-container-highest": "#353535","primary-fixed-dim": "#e9c400","tertiary": "#f6f6f6","error-container": "#93000a","on-secondary-fixed-variant": "#474646","surface-tint": "#e9c400","background": "#131313","inverse-on-surface": "#303030","on-error-container": "#ffdad6","on-tertiary-container": "#5e5f60","primary-fixed": "#ffe16d","surface-container-high": "#2a2a2a","error": "#ffb4ab"
+                },
+                "borderRadius": {"DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px","2xl": "1.5rem"},
+                "spacing": {"stack-sm": "8px","gutter": "24px","margin-mobile": "20px","container-max": "1280px","section-gap": "80px","stack-md": "16px","stack-lg": "32px"},
+                "fontFamily": {"headline-lg": ["Sora"],"body-md": ["Hanken Grotesk"],"headline-md": ["Sora"],"headline-lg-mobile": ["Sora"],"body-lg": ["Hanken Grotesk"],"label-md": ["Hanken Grotesk"],"headline-xl": ["Sora"]},
+                "fontSize": {"headline-lg": ["32px", {"lineHeight": "1.2","fontWeight": "700"}],"body-md": ["16px", {"lineHeight": "1.6","fontWeight": "400"}],"headline-md": ["24px", {"lineHeight": "1.3","fontWeight": "600"}],"headline-lg-mobile": ["28px", {"lineHeight": "1.2","fontWeight": "700"}],"body-lg": ["18px", {"lineHeight": "1.6","fontWeight": "400"}],"label-md": ["14px", {"lineHeight": "1.2","letterSpacing": "0.05em","fontWeight": "600"}],"headline-xl": ["48px", {"lineHeight": "1.1","letterSpacing": "-0.02em","fontWeight": "700"}]}
+            }
+        }
+    }
+</script>
+<style>
+    .glass-panel { background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+    .glass-modal { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+    .yellow-glow { box-shadow: 0 0 20px rgba(255,215,0,0.2); }
+    .yellow-glow-hover:hover { box-shadow: 0 0 25px rgba(255,215,0,0.3); }
+    .liquid-bg { background: radial-gradient(circle at top right,rgba(255,215,0,0.05) 0%,transparent 40%),radial-gradient(circle at bottom left,rgba(255,215,0,0.03) 0%,transparent 40%); }
+    html { scroll-behavior: smooth; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .course-card:hover { transform: translateY(-4px); }
+    .course-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md liquid-bg min-h-screen flex flex-col relative overflow-x-hidden">
+<!-- Navbar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-white/5 flex justify-between items-center px-gutter py-stack-sm max-w-container-max mx-auto left-0 right-0">
+  <div class="flex items-center gap-4">
+    <img alt="Amar Gari Logo" class="h-10 w-auto" style="filter: invert(1); mix-blend-mode: screen;" src="assets/logo.png"/>
+    <span class="text-headline-md font-headline-md text-primary-container hidden sm:block">Amar Gari</span>
+  </div>
+  <div class="hidden md:flex gap-6 items-center">
+    <a href="index.html" class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">chevron_right</span> Home</a>
+    <a class="text-on-surface hover:text-primary-container transition-colors font-label-md text-label-md" href="about.html">About</a>
+    <a class="text-primary-container border-b-2 border-primary-container pb-1 font-label-md text-label-md" href="courses.html">Courses</a>
+    <a class="text-on-surface hover:text-primary-container transition-colors font-label-md text-label-md" href="license-services.html">Licenses</a>
+    <a class="text-on-surface hover:text-primary-container transition-colors font-label-md text-label-md" href="ebooks.html">E-Book</a>
+    <a class="text-on-surface hover:text-primary-container transition-colors font-label-md text-label-md" href="contact.html">Contact</a>
+  </div>
+  <div class="flex items-center gap-3">
+    <a href="login.html" class="hidden md:block bg-transparent border-[1.5px] border-primary-container text-primary-container px-6 py-2 rounded-full font-label-md text-label-md hover:bg-white/10 transition-all">Login</a>
+    <a href="apply.html" class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-md text-label-md hover:scale-[1.02] transition-all yellow-glow-hover">Apply Now</a>
+  </div>
+</nav>
+<!-- Page Banner -->
+<section class="relative pt-28 pb-16 px-gutter overflow-hidden">
+  <div class="absolute inset-0 liquid-bg opacity-50"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-surface-container-lowest/80 to-background"></div>
+  <div class="max-w-container-max mx-auto relative z-10 text-center">
+    <div class="flex items-center justify-center gap-2 mb-4">
+      <div class="w-8 h-[2px] bg-primary-container"></div>
+      <span class="font-label-md text-label-md text-primary-container uppercase tracking-widest">Our Curriculum</span>
+      <div class="w-8 h-[2px] bg-primary-container"></div>
+    </div>
+    <h1 class="font-headline-xl text-headline-xl text-on-background mb-4">All <span class="text-primary-container">Courses</span></h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto">From beginner basics to advanced driving skills and full license support packages.</p>
+  </div>
+</section>
+
+<!-- Filter Bar -->
+<section class="px-gutter py-6 sticky top-[72px] z-40 bg-background/80 backdrop-blur-md border-b border-white/5">
+  <div class="max-w-container-max mx-auto flex flex-wrap gap-3 items-center justify-between">
+    <div class="flex gap-2 flex-wrap">
+      <button class="bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label-md text-label-md text-sm" onclick="filterCourses('all')">All Courses</button>
+      <button class="glass-panel text-on-surface-variant px-4 py-2 rounded-full font-label-md text-label-md text-sm hover:text-primary-container transition-colors" onclick="filterCourses('basic')">Basic</button>
+      <button class="glass-panel text-on-surface-variant px-4 py-2 rounded-full font-label-md text-label-md text-sm hover:text-primary-container transition-colors" onclick="filterCourses('advanced')">Advanced</button>
+      <button class="glass-panel text-on-surface-variant px-4 py-2 rounded-full font-label-md text-label-md text-sm hover:text-primary-container transition-colors" onclick="filterCourses('license')">License</button>
+    </div>
+    <div class="relative">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+      <input id="courseSearch" class="bg-white/5 border border-white/10 rounded-full py-2 pl-9 pr-4 font-body-md text-sm text-on-surface focus:border-primary-container focus:outline-none w-56 placeholder:text-on-surface-variant" placeholder="Search courses..." type="text" oninput="searchCourses(this.value)"/>
+    </div>
+  </div>
+</section>
+
+<!-- Courses Grid -->
+<main class="flex-1 px-margin-mobile md:px-gutter py-section-gap">
+  <div class="max-w-container-max mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="coursesGrid">
+    <!-- Course Card 1 -->
+    <div class="course-card glass-panel rounded-2xl overflow-hidden" data-category="basic">
+      <div class="relative h-44 overflow-hidden">
+        <img src="assets/images/course-training.png" alt="Basic Car Driving" class="w-full h-full object-cover"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+        <span class="absolute top-3 left-3 bg-primary-container text-on-primary-container text-xs font-label-md px-2.5 py-1 rounded-full">Popular</span>
+      </div>
+      <div class="p-5">
+        <h3 class="font-headline-md text-[18px] text-on-surface mb-2">Basic Car Driving Course</h3>
+        <p class="font-body-md text-sm text-on-surface-variant mb-3">Learn from scratch with certified instructors. Real road practice included.</p>
+        <div class="flex items-center gap-4 text-xs text-on-surface-variant mb-3 font-label-md">
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary-container">schedule</span> 30 Days</span>
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary-container">star</span> 4.9</span>
+        </div>
+        <div class="flex items-baseline gap-2 mb-4">
+          <span class="font-headline-md text-[20px] text-primary-container">৳8,500</span>
+          <span class="text-sm text-on-surface-variant line-through">৳12,000</span>
+        </div>
+        <div class="flex gap-2">
+          <a href="apply.html" class="flex-1 bg-primary-container text-on-primary-container text-center py-2 rounded-full font-label-md text-sm hover:scale-[1.02] transition-transform yellow-glow">Enroll Now</a>
+          <a href="course-details.html" class="flex-1 border border-primary-container text-primary-container text-center py-2 rounded-full font-label-md text-sm hover:bg-white/5 transition-colors">Details</a>
+        </div>
+      </div>
+    </div>
+    <!-- Course Card 2 -->
+    <div class="course-card glass-panel rounded-2xl overflow-hidden" data-category="advanced">
+      <div class="relative h-44 overflow-hidden">
+        <img src="assets/images/course-training.png" alt="Advanced Driving" class="w-full h-full object-cover"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+        <span class="absolute top-3 left-3 bg-surface-variant text-on-surface text-xs font-label-md px-2.5 py-1 rounded-full border border-white/20">Advanced</span>
+      </div>
+      <div class="p-5">
+        <h3 class="font-headline-md text-[18px] text-on-surface mb-2">Advanced Car Driving Course</h3>
+        <p class="font-body-md text-sm text-on-surface-variant mb-3">Highway, night driving, and complex maneuvers for confident drivers.</p>
+        <div class="flex items-center gap-4 text-xs text-on-surface-variant mb-3 font-label-md">
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary-container">schedule</span> 45 Days</span>
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary-container">star</span> 4.8</span>
+        </div>
+        <div class="flex items-baseline gap-2 mb-4">
+          <span class="font-headline-md text-[20px] text-primary-container">৳14,000</span>
+          <span class="text-sm text-on-surface-variant line-through">৳18,000</span>
+        </div>
+        <div class="flex gap-2">
+          <a href="apply.html" class="flex-1 bg-primary-container text-on-primary-container text-center py-2 rounded-full font-label-md text-sm hover:scale-[1.02] transition-transform yellow-glow">Enroll Now</a>
+          <a href="course-details.html" class="flex-1 border border-primary-container text-primary-container text-center py-2 rounded-full font-label-md text-sm hover:bg-white/5 transition-colors">Details</a>
+        </div>
+      </div>
+    </div>
+    <!-- Course Card 3 -->
+    <div class="course-card glass-panel rounded-2xl overflow-hidden" data-category="license">
+      <div class="relative h-44 overflow-hidden">
+        <img src="assets/images/license-service.png" alt="License Preparation" class="w-full h-full object-cover"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+        <span class="absolute top-3 left-3 bg-primary-container text-on-primary-container text-xs font-label-md px-2.5 py-1 rounded-full">Best Value</span>
+      </div>
+      <div class="p-5">
+        <h3 class="font-headline-md text-[18px] text-on-surface mb-2">Driving License Preparation</h3>
+        <p class="font-body-md text-sm text-on-surface-variant mb-3">Theory exam prep, written test practice, and practical test guidance.</p>
+        <div class="flex items-center gap-4 text-xs text-on-surface-variant mb-3 font-label-md">
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary-container">schedule</span> 21 Days</span>
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary-container">star</span> 4.9</span>
+        </div>
+        <div class="flex items-baseline gap-2 mb-4">
+          <span class="font-headline-md text-[20px] text-primary-container">৳5,500</span>
+          <span class="text-sm text-on-surface-variant line-through">৳8,000</span>
+        </div>
+        <div class="flex gap-2">
+          <a href="apply.html" class="flex-1 bg-primary-container text-on-primary-container text-center py-2 rounded-full font-label-md text-sm hover:scale-[1.02] transition-transform yellow-glow">Enroll Now</a>
+          <a href="course-details.html" class="flex-1 border border-primary-container text-primary-container text-center py-2 rounded-full font-label-md text-sm hover:bg-white/5 transition-colors">Details</a>
+        </div>
+      </div>
+    </div>
+    <!-- Course Card 4 -->
+    <div class="course-card glass-panel rounded-2xl overflow-hidden" data-category="license">
+      <div class="relative h-44 overflow-hidden">
+        <img src="assets/images/course-training.png" alt="Motorcycle License" class="w-full h-full object-cover"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+      </div>
+      <div class="p-5">
+        <h3 class="font-headline-md text-[18px] text-on-surface mb-2">Motorcycle License Support</h3>
+        <p class="font-body-md text-sm text-on-surface-variant mb-3">Complete support for motorcycle license including BRTA documentation.</p>
+        <div class="flex items-center gap-4 text-xs text-on-surface-variant mb-3 font-label-md">
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary-container">schedule</span> 15 Days</span>
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary-container">star</span> 4.7</span>
+        </div>
+        <div class="flex items-baseline gap-2 mb-4">
+          <span class="font-headline-md text-[20px] text-primary-container">৳4,000</span>
+          <span class="text-sm text-on-surface-variant line-through">৳6,000</span>
+        </div>
+        <div class="flex gap-2">
+          <a href="apply.html" class="flex-1 bg-primary-container text-on-primary-container text-center py-2 rounded-full font-label-md text-sm hover:scale-[1.02] transition-transform yellow-glow">Enroll Now</a>
+          <a href="course-details.html" class="flex-1 border border-primary-container text-primary-container text-center py-2 rounded-full font-label-md text-sm hover:bg-white/5 transition-colors">Details</a>
+        </div>
+      </div>
+    </div>
+    <!-- Course Card 5 -->
+    <div class="course-card glass-panel rounded-2xl overflow-hidden" data-category="basic">
+      <div class="relative h-44 overflow-hidden">
+        <img src="assets/images/about-instructor.png" alt="Female Instructor Course" class="w-full h-full object-cover"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+        <span class="absolute top-3 left-3 bg-green-500/20 text-green-400 border border-green-500/30 text-xs font-label-md px-2.5 py-1 rounded-full">New</span>
+      </div>
+      <div class="p-5">
+        <h3 class="font-headline-md text-[18px] text-on-surface mb-2">Female-Only Batch Course</h3>
+        <p class="font-body-md text-sm text-on-surface-variant mb-3">Comfortable, safe learning environment with female instructor option available.</p>
+        <div class="flex items-center gap-4 text-xs text-on-surface-variant mb-3 font-label-md">
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary-container">schedule</span> 30 Days</span>
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary-container">star</span> 5.0</span>
+        </div>
+        <div class="flex items-baseline gap-2 mb-4">
+          <span class="font-headline-md text-[20px] text-primary-container">৳9,000</span>
+          <span class="text-sm text-on-surface-variant line-through">৳13,000</span>
+        </div>
+        <div class="flex gap-2">
+          <a href="apply.html" class="flex-1 bg-primary-container text-on-primary-container text-center py-2 rounded-full font-label-md text-sm hover:scale-[1.02] transition-transform yellow-glow">Enroll Now</a>
+          <a href="course-details.html" class="flex-1 border border-primary-container text-primary-container text-center py-2 rounded-full font-label-md text-sm hover:bg-white/5 transition-colors">Details</a>
+        </div>
+      </div>
+    </div>
+    <!-- Course Card 6 -->
+    <div class="course-card glass-panel rounded-2xl overflow-hidden" data-category="advanced">
+      <div class="relative h-44 overflow-hidden">
+        <img src="assets/images/course-training.png" alt="Weekend Batch" class="w-full h-full object-cover"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+      </div>
+      <div class="p-5">
+        <h3 class="font-headline-md text-[18px] text-on-surface mb-2">Weekend Batch Program</h3>
+        <p class="font-body-md text-sm text-on-surface-variant mb-3">Flexible weekend classes designed for working professionals and students.</p>
+        <div class="flex items-center gap-4 text-xs text-on-surface-variant mb-3 font-label-md">
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary-container">schedule</span> 8 Weeks</span>
+          <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-primary-container">star</span> 4.8</span>
+        </div>
+        <div class="flex items-baseline gap-2 mb-4">
+          <span class="font-headline-md text-[20px] text-primary-container">৳10,500</span>
+          <span class="text-sm text-on-surface-variant line-through">৳15,000</span>
+        </div>
+        <div class="flex gap-2">
+          <a href="apply.html" class="flex-1 bg-primary-container text-on-primary-container text-center py-2 rounded-full font-label-md text-sm hover:scale-[1.02] transition-transform yellow-glow">Enroll Now</a>
+          <a href="course-details.html" class="flex-1 border border-primary-container text-primary-container text-center py-2 rounded-full font-label-md text-sm hover:bg-white/5 transition-colors">Details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-surface-container-lowest text-on-surface w-full border-t border-white/5 py-section-gap relative overflow-hidden">
+  <div class="absolute inset-0 liquid-bg opacity-30 z-0"></div>
+  <div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-4 gap-stack-lg px-gutter relative z-10">
+    <div class="col-span-1 flex flex-col gap-4">
+      <img alt="Amar Gari Logo" class="h-12 w-auto opacity-80" style="filter: invert(1); mix-blend-mode: screen;" src="assets/logo.png"/>
+      <p class="font-body-md text-body-md text-on-surface-variant mt-2">Empowering drivers with skills, confidence, and road safety awareness across Bangladesh.</p>
+    </div>
+    <div class="col-span-1 flex flex-col gap-3">
+      <h4 class="font-headline-md text-[18px] text-primary-container mb-1">Quick Links</h4>
+      <a class="font-body-md text-on-surface-variant hover:text-primary-container transition-colors flex items-center gap-2" href="index.html"><span class="material-symbols-outlined text-[14px]">chevron_right</span>Home</a>
+      <a class="font-body-md text-on-surface-variant hover:text-primary-container transition-colors flex items-center gap-2" href="about.html"><span class="material-symbols-outlined text-[14px]">chevron_right</span>About Us</a>
+      <a class="font-body-md text-on-surface-variant hover:text-primary-container transition-colors flex items-center gap-2" href="courses.html"><span class="material-symbols-outlined text-[14px]">chevron_right</span>Courses</a>
+      <a class="font-body-md text-on-surface-variant hover:text-primary-container transition-colors flex items-center gap-2" href="contact.html"><span class="material-symbols-outlined text-[14px]">chevron_right</span>Contact</a>
+    </div>
+    <div class="col-span-1 flex flex-col gap-3">
+      <h4 class="font-headline-md text-[18px] text-primary-container mb-1">Services</h4>
+      <a class="font-body-md text-on-surface-variant hover:text-primary-container transition-colors flex items-center gap-2" href="courses.html"><span class="material-symbols-outlined text-[14px]">chevron_right</span>Basic Driving</a>
+      <a class="font-body-md text-on-surface-variant hover:text-primary-container transition-colors flex items-center gap-2" href="courses.html"><span class="material-symbols-outlined text-[14px]">chevron_right</span>Advanced Training</a>
+      <a class="font-body-md text-on-surface-variant hover:text-primary-container transition-colors flex items-center gap-2" href="license-services.html"><span class="material-symbols-outlined text-[14px]">chevron_right</span>License Support</a>
+    </div>
+    <div class="col-span-1 flex flex-col gap-3">
+      <h4 class="font-headline-md text-[18px] text-primary-container mb-1">Contact Us</h4>
+      <div class="flex items-start gap-3"><span class="material-symbols-outlined text-primary-container">location_on</span><p class="font-body-md text-sm text-on-surface-variant">House 42, Road 7, Sector 3, Uttara, Dhaka</p></div>
+      <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container">call</span><p class="font-body-md text-sm text-on-surface-variant">+880 1234 567890</p></div>
+      <div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container">mail</span><p class="font-body-md text-sm text-on-surface-variant">info@amargari.com</p></div>
+    </div>
+  </div>
+  <div class="max-w-container-max mx-auto px-gutter mt-10 pt-6 border-t border-white/5 flex justify-between items-center relative z-10">
+    <p class="font-body-md text-sm text-on-surface-variant">© 2024 Amar Gari Driving Training Institute. All rights reserved.</p>
+    <div class="flex gap-4"><a class="font-body-md text-sm text-on-surface-variant hover:text-primary-container" href="#">Privacy</a><a class="font-body-md text-sm text-on-surface-variant hover:text-primary-container" href="#">Terms</a></div>
+  </div>
+</footer>
+<script>
+function filterCourses(cat) {
+  document.querySelectorAll('#coursesGrid [data-category]').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
+  });
+  document.querySelectorAll('button[onclick^="filterCourses"]').forEach(btn => {
+    const btnCat = btn.getAttribute('onclick').match(/'([^']+)'/)[1];
+    if (btnCat === cat) { btn.className = 'bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label-md text-label-md text-sm'; }
+    else { btn.className = 'glass-panel text-on-surface-variant px-4 py-2 rounded-full font-label-md text-label-md text-sm hover:text-primary-container transition-colors'; }
+  });
+}
+function searchCourses(q) {
+  document.querySelectorAll('#coursesGrid [data-category]').forEach(card => {
+    card.style.display = card.textContent.toLowerCase().includes(q.toLowerCase()) ? '' : 'none';
+  });
+}
+</script>
+</body></html>

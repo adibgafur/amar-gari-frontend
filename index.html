@@ -1,0 +1,365 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/><meta name="description" content="Amar Gari - Professional Driving Training Institute in Bangladesh. Learn driving safely, get license support, and practical road training.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Amar Gari Driving Training Institute | Home</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#2f3131",
+                        "outline-variant": "#4d4732",
+                        "outline": "#999077",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-variant": "#353535",
+                        "on-secondary": "#313030",
+                        "primary": "#fff6df",
+                        "surface-container": "#1f2020",
+                        "surface-container-low": "#1b1c1c",
+                        "on-primary-fixed-variant": "#544600",
+                        "tertiary-container": "#d9dada",
+                        "on-error": "#690005",
+                        "secondary-container": "#4a4949",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-bright": "#393939",
+                        "on-surface-variant": "#d0c6ab",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "primary-container": "#ffd700",
+                        "on-secondary-container": "#bab8b7",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-background": "#e4e2e1",
+                        "secondary": "#c8c6c5",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-primary-fixed": "#221b00",
+                        "on-primary": "#3a3000",
+                        "surface-container-lowest": "#0e0e0e",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-surface": "#e4e2e1",
+                        "surface": "#131313",
+                        "inverse-primary": "#705d00",
+                        "inverse-surface": "#e4e2e1",
+                        "surface-dim": "#131313",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-primary-container": "#705e00",
+                        "surface-container-highest": "#353535",
+                        "primary-fixed-dim": "#e9c400",
+                        "tertiary": "#f6f6f6",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#474646",
+                        "surface-tint": "#e9c400",
+                        "background": "#131313",
+                        "inverse-on-surface": "#303030",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-container": "#5e5f60",
+                        "primary-fixed": "#ffe16d",
+                        "surface-container-high": "#2a2a2a",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "2xl": "1.5rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "container-max": "1280px",
+                        "section-gap": "80px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Sora"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-md": ["Sora"],
+                        "headline-lg-mobile": ["Sora"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "headline-xl": ["Sora"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Liquid Glass Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-modal {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .yellow-glow {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+        
+        .yellow-glow-hover:hover {
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+        }
+
+        .liquid-bg {
+            background: radial-gradient(circle at top right, rgba(255,215,0,0.05) 0%, transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(255,215,0,0.03) 0%, transparent 40%);
+        }
+        
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Material Icons */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md liquid-bg min-h-screen flex flex-col relative overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/5 backdrop-blur-md dark:bg-surface/5 bg-gradient-to-b from-black/20 to-transparent flat no shadows flex justify-between items-center px-gutter py-stack-sm max-w-container-max mx-auto left-0 right-0">
+<div class="flex items-center gap-4">
+<img alt="Amar Gari Logo" class="h-10 w-auto invert mix-blend-screen" src="assets/logo.png"/>
+<span class="text-headline-md font-headline-md text-primary-container hidden sm:block">Amar Gari</span>
+</div>
+<div class="hidden md:flex gap-8 items-center">
+<a href="index.html" class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">chevron_right</span> Home</a>
+<a class="text-on-surface hover:text-primary-container transition-colors font-label-md text-label-md" href="about.html">About</a>
+<a class="text-on-surface hover:text-primary-container transition-colors font-label-md text-label-md" href="courses.html">Courses</a>
+<a class="text-on-surface hover:text-primary-container transition-colors font-label-md text-label-md" href="license-services.html">Licenses</a>
+<a class="text-on-surface hover:text-primary-container transition-colors font-label-md text-label-md" href="ebooks.html">E-Book</a>
+<a class="text-on-surface hover:text-primary-container transition-colors font-label-md text-label-md" href="contact.html">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex gap-3 text-on-surface">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-container transition-colors">call</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-container transition-colors">mail</span>
+</div>
+<button class="hidden md:block bg-transparent border-[1.5px] border-primary-container text-primary-container px-6 py-2 rounded-full font-label-md text-label-md hover:bg-white/10 hover:scale-[1.02] transition-all">Login</button>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-md text-label-md hover:scale-[1.02] transition-all yellow-glow-hover">Apply Now</button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex items-center pt-24 pb-section-gap px-margin-mobile md:px-gutter">
+<!-- Background Image -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover object-center" data-alt="A cinematic, high-quality photograph of a modern car interior from the driver's perspective at dusk, showcasing the dashboard and steering wheel. The scene is illuminated by the soft, warm glow of streetlights and dashboard indicators, set against a dark, premium aesthetic. The mood is focused and professional, conveying a sense of safe, expert driving in a high-octane liquid glass style environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbUiBIRwcF7nrWGdZOVC4Cn2IVbyFRThaedAaVxrX6t9ExDpEhhkOVgNE6bl1B7yYk6occTZ6u7ieGc_3ItIe8_4oVgSs8ojgzr7roSiZ7VFQsnYREH2M4544heY59LzfZ7ojNw3W5bTazR6WjOfu6ex6fMfqBzZ75v-ARaliI4Q1uUcgKMKnSEd5h8S-Qt_GrAGDMj7JBKuJnjk3BlF_KQrjR6lnjgYfDYPNlY4W5_CbFB7EY5lhbzpHmbW77pq36pZqSnVnrDO4"/>
+<div class="absolute inset-0 bg-background/80 mix-blend-multiply"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent"></div>
+</div>
+<div class="max-w-container-max mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-stack-lg items-center">
+<!-- Hero Content -->
+<div class="lg:col-span-7 flex flex-col gap-stack-lg">
+<h1 class="font-headline-xl text-headline-xl md:text-[64px] text-on-background leading-tight">
+                        Learn Driving <br/>Safely with <span class="text-primary-container">Amar Gari</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                        Professional driving training, comprehensive license support, and practical road learning experiences across Bangladesh. Drive with confidence.
+                    </p>
+<div class="flex flex-wrap gap-4 mt-4">
+<button class="bg-primary-container text-on-primary-container px-8 py-3 rounded-full font-label-md text-label-md hover:scale-[1.02] transition-all yellow-glow">Apply for Course</button>
+<button class="bg-transparent border-[1.5px] border-primary-container text-primary-container px-8 py-3 rounded-full font-label-md text-label-md hover:bg-white/5 transition-all">View Courses</button>
+</div>
+</div>
+<!-- Floating Stats -->
+<div class="lg:col-span-5 grid grid-cols-2 gap-4 mt-12 lg:mt-0 relative">
+<div class="absolute -inset-10 bg-primary-container/5 blur-3xl rounded-full z-0"></div>
+<div class="glass-panel rounded-2xl p-6 flex flex-col gap-2 relative z-10 transform hover:-translate-y-1 transition-transform">
+<span class="material-symbols-outlined text-primary-container text-4xl" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<h3 class="font-headline-md text-headline-md text-on-background">Expert</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Trainers</p>
+</div>
+<div class="glass-panel rounded-2xl p-6 flex flex-col gap-2 relative z-10 transform translate-y-8 hover:-translate-y-1 transition-transform">
+<span class="material-symbols-outlined text-primary-container text-4xl" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+<h3 class="font-headline-md text-headline-md text-on-background">Practical</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Training</p>
+</div>
+<div class="glass-panel rounded-2xl p-6 flex flex-col gap-2 relative z-10 transform hover:-translate-y-1 transition-transform">
+<span class="material-symbols-outlined text-primary-container text-4xl" style="font-variation-settings: 'FILL' 1;">id_card</span>
+<h3 class="font-headline-md text-headline-md text-on-background">License</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Support</p>
+</div>
+<div class="glass-panel rounded-2xl p-6 flex flex-col gap-2 relative z-10 transform translate-y-8 hover:-translate-y-1 transition-transform">
+<span class="material-symbols-outlined text-primary-container text-4xl" style="font-variation-settings: 'FILL' 1;">schedule</span>
+<h3 class="font-headline-md text-headline-md text-on-background">Flexible</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Schedule</p>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-section-gap px-margin-mobile md:px-gutter relative">
+<div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-stack-lg items-center">
+<div class="relative">
+<div class="absolute -inset-4 bg-primary-container/10 blur-2xl rounded-full z-0"></div>
+<img class="w-full h-auto rounded-3xl object-cover glass-panel relative z-10 border-2 border-white/5" data-alt="A professional driving instructor sitting in the passenger seat of a modern car, guiding a focused student driver holding the steering wheel. The scene is shot from inside the car looking out towards a bright, safe driving environment. The aesthetic is premium, dark-themed with subtle yellow accents reflecting off the car's interior panels, conveying trust, safety, and expert instruction in a liquid glass style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6-raRT6IxGGErqCwLpVy1yO9GbqcvKwm-T1rrZgtJ4sf9JXSLaVJHxg26e8yCtvWs9JyA2ua_OndqsSiZ6zTA-DaWSuT-ReYnKaMUaag9mpb3MUawLKBDwS8MMKniLdcHDve_saesnStsqi0jzTADM-l9HJuWjnQxqahbZedsjo43nARgf1Hr5VQ2MvT4RLR2qwKHR2jgBzvA0TgOFN3XERvrmhg6R8edMqi_3bLSSRCMV8IEWxKQOdEjXmwopzOfVuO2lHRZGrE"/>
+<!-- Decorative Glass Badge -->
+<div class="absolute -bottom-6 -right-6 glass-modal rounded-2xl p-6 z-20 flex items-center gap-4 hidden md:flex">
+<div class="bg-primary-container/20 p-3 rounded-full">
+<span class="material-symbols-outlined text-primary-container text-3xl">verified_user</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-on-background m-0">15+ Years</p>
+<p class="font-label-md text-label-md text-on-surface-variant m-0">Experience</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-stack-md lg:pl-12">
+<div class="flex items-center gap-2">
+<div class="w-8 h-[2px] bg-primary-container"></div>
+<span class="font-label-md text-label-md text-primary-container uppercase tracking-widest">About Amar Gari</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg md:text-[40px] text-on-background">Committed to Building Safe Drivers for Life</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                        At Amar Gari Driving Training Institute, we go beyond basic instruction. We are dedicated to cultivating a culture of road safety and responsible driving. Our state-of-the-art curriculum blends theoretical knowledge with intensive practical experience to ensure you are fully prepared for any road condition.
+                    </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-container mt-1">check_circle</span>
+<div>
+<h4 class="font-headline-md text-lg text-on-background">Certified Instructors</h4>
+<p class="font-body-md text-sm text-on-surface-variant">BRTA approved experts.</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-container mt-1">check_circle</span>
+<div>
+<h4 class="font-headline-md text-lg text-on-background">Real Road Practice</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Navigate real traffic safely.</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-container mt-1">check_circle</span>
+<div>
+<h4 class="font-headline-md text-lg text-on-background">Modern Vehicles</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Dual-control safety cars.</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-container mt-1">check_circle</span>
+<div>
+<h4 class="font-headline-md text-lg text-on-background">License Assistance</h4>
+<p class="font-body-md text-sm text-on-surface-variant">End-to-end processing.</p>
+</div>
+</div>
+</div>
+<div>
+<button class="bg-transparent border-[1.5px] border-primary-container text-primary-container px-8 py-3 rounded-full font-label-md text-label-md hover:bg-white/5 transition-all">Learn More</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest text-primary-container w-full border-t border-white/5 flat no shadows py-section-gap relative overflow-hidden">
+<div class="absolute inset-0 liquid-bg opacity-30 z-0"></div>
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-4 gap-stack-lg px-gutter relative z-10">
+<div class="col-span-1 flex flex-col gap-4">
+<div class="flex items-center gap-4">
+<img alt="Amar Gari Logo" class="h-12 w-auto invert mix-blend-screen opacity-80" src="assets/logo.png"/>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4">
+                    Empowering drivers with skills, confidence, and road safety awareness. Your journey to the license starts here.
+                </p>
+<div class="flex gap-4 mt-2">
+<div class="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:text-primary-container hover:border-primary-container/50 transition-all cursor-pointer">
+<span class="font-bold">fb</span>
+</div>
+<div class="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:text-primary-container hover:border-primary-container/50 transition-all cursor-pointer">
+<span class="font-bold">ig</span>
+</div>
+<div class="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:text-primary-container hover:border-primary-container/50 transition-all cursor-pointer">
+<span class="font-bold">yt</span>
+</div>
+</div>
+</div>
+<div class="col-span-1 flex flex-col gap-4">
+<h4 class="font-headline-md text-[20px] text-on-background mb-2">Quick Links</h4>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span> Home
+                </a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span> About Us
+                </a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span> E-Books
+                </a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span> Branch Locations
+                </a>
+</div>
+<div class="col-span-1 flex flex-col gap-4">
+<h4 class="font-headline-md text-[20px] text-on-background mb-2">Services</h4>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span> Basic Driving Course
+                </a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span> Advanced Training
+                </a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span> Learner License Support
+                </a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span> Smart Card Processing
+                </a>
+</div>
+<div class="col-span-1 flex flex-col gap-4">
+<h4 class="font-headline-md text-[20px] text-on-background mb-2">Contact Us</h4>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-container">location_on</span>
+<p class="font-body-md text-body-md text-on-surface-variant">House 42, Road 7, Sector 3, Uttara, Dhaka, Bangladesh</p>
+</div>
+<div class="flex items-start gap-3 mt-2">
+<span class="material-symbols-outlined text-primary-container">call</span>
+<p class="font-body-md text-body-md text-on-surface-variant">+880 1234 567890<br/>+880 0987 654321</p>
+</div>
+<div class="flex items-start gap-3 mt-2">
+<span class="material-symbols-outlined text-primary-container">mail</span>
+<p class="font-body-md text-body-md text-on-surface-variant">info@amargari.com</p>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-gutter mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 relative z-10">
+<p class="font-body-md text-[14px] text-on-surface-variant">
+                © 2024 Amar Gari Driving Training Institute. All rights reserved.
+            </p>
+<div class="flex gap-6">
+<a class="font-body-md text-[14px] text-on-surface-variant hover:text-primary-container transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-[14px] text-on-surface-variant hover:text-primary-container transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</body></html>

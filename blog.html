@@ -1,0 +1,632 @@
+﻿<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="description" content="Amar Gari Blog - Driving tips, road safety rules, license guidance, and expert insights for Bangladeshi drivers.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Driving Tips & Insights | Amar Gari Blog</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Sora:wght@600;700&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "on-tertiary": "#2f3131","outline-variant": "#4d4732","outline": "#999077",
+                    "secondary-fixed": "#e5e2e1","surface-variant": "#353535","on-secondary": "#313030",
+                    "primary": "#fff6df","surface-container": "#1f2020","surface-container-low": "#1b1c1c",
+                    "on-primary-fixed-variant": "#544600","tertiary-container": "#d9dada","on-error": "#690005",
+                    "secondary-container": "#4a4949","on-tertiary-fixed": "#1a1c1c","surface-bright": "#393939",
+                    "on-surface-variant": "#d0c6ab","on-tertiary-fixed-variant": "#454747",
+                    "primary-container": "#ffd700","on-secondary-container": "#bab8b7",
+                    "secondary-fixed-dim": "#c8c6c5","on-background": "#e4e2e1","secondary": "#c8c6c5",
+                    "on-secondary-fixed": "#1c1b1b","on-primary-fixed": "#221b00","on-primary": "#3a3000",
+                    "surface-container-lowest": "#0e0e0e","tertiary-fixed-dim": "#c6c6c7","on-surface": "#e4e2e1",
+                    "surface": "#131313","inverse-primary": "#705d00","inverse-surface": "#e4e2e1",
+                    "surface-dim": "#131313","tertiary-fixed": "#e2e2e2","on-primary-container": "#705e00",
+                    "surface-container-highest": "#353535","primary-fixed-dim": "#e9c400","tertiary": "#f6f6f6",
+                    "error-container": "#93000a","on-secondary-fixed-variant": "#474646","surface-tint": "#e9c400",
+                    "background": "#131313","inverse-on-surface": "#303030","on-error-container": "#ffdad6",
+                    "on-tertiary-container": "#5e5f60","primary-fixed": "#ffe16d","surface-container-high": "#2a2a2a",
+                    "error": "#ffb4ab"
+                },
+                "borderRadius": {
+                    "DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px","2xl": "1.5rem"
+                },
+                "spacing": {
+                    "stack-sm": "8px","gutter": "24px","margin-mobile": "20px","container-max": "1280px",
+                    "section-gap": "80px","stack-md": "16px","stack-lg": "32px"
+                },
+                "fontFamily": {
+                    "headline-lg": ["Sora"],"body-md": ["Hanken Grotesk"],"headline-md": ["Sora"],
+                    "headline-lg-mobile": ["Sora"],"body-lg": ["Hanken Grotesk"],"label-md": ["Hanken Grotesk"],
+                    "headline-xl": ["Sora"]
+                },
+                "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2","fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6","fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3","fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2","fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6","fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.2","letterSpacing": "0.05em","fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1","letterSpacing": "-0.02em","fontWeight": "700"}]
+                }
+            }
+        }
+    }
+</script>
+<style>
+    .glass-panel { background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+    .glass-modal { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+    .yellow-glow { box-shadow: 0 0 20px rgba(255,215,0,0.2); }
+    .yellow-glow-hover:hover { box-shadow: 0 0 25px rgba(255,215,0,0.3); }
+    .liquid-bg { background: radial-gradient(circle at top right,rgba(255,215,0,0.05) 0%,transparent 40%),radial-gradient(circle at bottom left,rgba(255,215,0,0.03) 0%,transparent 40%); }
+    html { scroll-behavior: smooth; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: #ffd700; transition: width 0.3s ease; }
+    .nav-link:hover::after { width: 100%; }
+    .blog-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .blog-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+    .featured-overlay { background: linear-gradient(to right, rgba(0,0,0,0.85) 40%, rgba(0,0,0,0.4) 100%); }
+    @media (max-width: 768px) { .featured-overlay { background: linear-gradient(to top, rgba(0,0,0,0.9) 50%, rgba(0,0,0,0.4) 100%); } }
+    .category-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+    .pagination-btn { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 9999px; font-weight: 600; transition: all 0.2s ease; }
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md liquid-bg min-h-screen flex flex-col relative overflow-x-hidden">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-white/5" id="navbar">
+    <div class="max-w-[1280px] mx-auto flex justify-between items-center px-6 py-3">
+        <div class="flex items-center gap-3">
+            <img alt="Amar Gari Logo" class="h-10 w-auto" src="assets/logo.png" style="filter: invert(1); mix-blend-mode: screen;"/>
+            <span class="text-headline-md font-headline-md text-primary-container hidden sm:block">Amar Gari</span>
+        </div>
+        <div class="hidden md:flex gap-8 items-center">
+            <a class="nav-link font-label-md text-label-md text-on-surface hover:text-primary-container transition-colors" href="index.html">Home</a>
+            <a class="nav-link font-label-md text-label-md text-on-surface hover:text-primary-container transition-colors" href="about.html">About</a>
+            <a class="nav-link font-label-md text-label-md text-on-surface hover:text-primary-container transition-colors" href="courses.html">Courses</a>
+            <a class="nav-link font-label-md text-label-md text-on-surface hover:text-primary-container transition-colors" href="license-services.html">Licenses</a>
+            <a class="nav-link font-label-md text-label-md text-on-surface hover:text-primary-container transition-colors" href="ebooks.html">E-Book</a>
+            <a class="nav-link font-label-md text-label-md text-primary-container border-b-2 border-primary-container pb-1" href="blog.html">Blog</a>
+            <a class="nav-link font-label-md text-label-md text-on-surface hover:text-primary-container transition-colors" href="contact.html">Contact</a>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="hidden lg:flex gap-3 text-on-surface-variant">
+                <span class="material-symbols-outlined cursor-pointer hover:text-primary-container transition-colors text-[22px]">call</span>
+                <span class="material-symbols-outlined cursor-pointer hover:text-primary-container transition-colors text-[22px]">mail</span>
+            </div>
+            <a href="login.html" class="hidden md:block bg-transparent border-[1.5px] border-primary-container text-primary-container px-5 py-2 rounded-full font-label-md text-label-md hover:bg-white/10 transition-all">Login</a>
+            <a href="apply.html" class="bg-primary-container text-on-primary-container px-5 py-2 rounded-full font-label-md text-label-md hover:scale-[1.02] transition-all yellow-glow-hover">Apply Now</a>
+            <!-- Mobile menu btn -->
+            <button class="md:hidden text-on-surface" onclick="toggleMobileMenu()">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden glass-panel border-t border-white/10 px-6 py-4 flex flex-col gap-4">
+        <a class="font-label-md text-label-md text-on-surface hover:text-primary-container" href="index.html">Home</a>
+        <a class="font-label-md text-label-md text-on-surface hover:text-primary-container" href="about.html">About</a>
+        <a class="font-label-md text-label-md text-on-surface hover:text-primary-container" href="courses.html">Courses</a>
+        <a class="font-label-md text-label-md text-on-surface hover:text-primary-container" href="license-services.html">Licenses</a>
+        <a class="font-label-md text-label-md text-on-surface hover:text-primary-container" href="ebooks.html">E-Book</a>
+        <a class="font-label-md text-label-md text-primary-container" href="blog.html">Blog</a>
+        <a class="font-label-md text-label-md text-on-surface hover:text-primary-container" href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<!-- ===== PAGE BANNER ===== -->
+<section class="relative pt-28 pb-14 px-6 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <div class="absolute inset-0 bg-gradient-to-br from-surface-container via-background to-background"></div>
+        <div class="absolute top-0 left-0 w-full h-full" style="background: radial-gradient(circle at 20% 50%, rgba(255,215,0,0.08) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(255,215,0,0.05) 0%, transparent 40%);"></div>
+        <!-- Decorative lines -->
+        <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary-container/30 to-transparent"></div>
+    </div>
+    <div class="max-w-[1280px] mx-auto relative z-10">
+        <!-- Breadcrumb -->
+        <nav class="flex items-center gap-2 mb-5">
+            <a href="index.html" class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-colors">Home</a>
+            <span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+            <span class="font-label-md text-label-md text-primary-container">Blog</span>
+        </nav>
+        <div class="flex items-center gap-3 mb-3">
+            <div class="w-8 h-[2px] bg-primary-container"></div>
+            <span class="font-label-md text-label-md text-primary-container uppercase tracking-widest">Our Blog</span>
+        </div>
+        <h1 class="font-headline-xl text-headline-xl text-on-background mb-3">Driving Tips & <span class="text-primary-container">Insights</span></h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">Expert advice, road safety tips, licensing guides, and the latest updates for drivers in Bangladesh.</p>
+    </div>
+</section>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="flex-grow">
+    <div class="max-w-[1280px] mx-auto px-6 pb-section-gap">
+
+        <!-- ===== FEATURED BLOG ===== -->
+        <section class="mb-16">
+            <a href="blog-details.html" class="block group">
+                <div class="relative rounded-2xl overflow-hidden glass-panel yellow-glow-hover transition-all duration-300 min-h-[480px] md:min-h-[520px] flex items-end">
+                    <!-- Background image -->
+                    <div class="absolute inset-0 z-0">
+                        <img src="assets/images/hero-banner.png" alt="Featured blog hero" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"/>
+                        <div class="absolute inset-0 featured-overlay"></div>
+                        <!-- Subtle yellow accent -->
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-container via-primary-container/60 to-transparent"></div>
+                    </div>
+                    <!-- Content overlay -->
+                    <div class="relative z-10 p-8 md:p-12 w-full md:max-w-[65%]">
+                        <!-- Featured badge -->
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="category-badge bg-primary-container text-on-primary-container">
+                                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings:'FILL' 1;">star</span>
+                                Featured
+                            </span>
+                            <span class="category-badge bg-white/10 text-on-surface border border-white/20">Road Safety</span>
+                        </div>
+                        <h2 class="font-headline-lg text-headline-lg md:text-[36px] text-white mb-4 leading-snug group-hover:text-primary-container transition-colors">
+                            Top 10 Road Safety Rules Every Bangladeshi Driver Must Know
+                        </h2>
+                        <!-- Meta -->
+                        <div class="flex flex-wrap items-center gap-4 mb-5 text-white/70">
+                            <span class="flex items-center gap-1.5 font-label-md text-label-md">
+                                <span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                                May 15, 2026
+                            </span>
+                            <span class="flex items-center gap-1.5 font-label-md text-label-md">
+                                <span class="material-symbols-outlined text-[16px]">schedule</span>
+                                8 min read
+                            </span>
+                            <span class="flex items-center gap-1.5 font-label-md text-label-md">
+                                <span class="material-symbols-outlined text-[16px]">person</span>
+                                By Instructor Karim
+                            </span>
+                        </div>
+                        <p class="font-body-md text-body-md text-white/80 mb-6 leading-relaxed">
+                            Navigating the roads of Bangladesh requires more than just knowing how to steer. From Dhaka's chaotic intersections to the open highways of Chittagong, every driver must be equipped with essential road safety knowledge. We break down the 10 most critical rules that can save lives.
+                        </p>
+                        <div class="inline-flex items-center gap-2 bg-primary-container text-on-primary-container px-7 py-3 rounded-full font-label-md text-label-md yellow-glow group-hover:scale-105 transition-all">
+                            Read Full Article
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                        </div>
+                    </div>
+                    <!-- Stats floating card -->
+                    <div class="absolute top-8 right-8 glass-modal rounded-2xl p-5 hidden lg:flex flex-col gap-3 z-10">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary-container text-[16px]">visibility</span>
+                            </div>
+                            <div>
+                                <p class="text-white font-semibold text-sm">12.4k Views</p>
+                                <p class="text-white/60 text-xs">This month</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary-container text-[16px]">favorite</span>
+                            </div>
+                            <div>
+                                <p class="text-white font-semibold text-sm">843 Likes</p>
+                                <p class="text-white/60 text-xs">Community loved</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary-container text-[16px]">comment</span>
+                            </div>
+                            <div>
+                                <p class="text-white font-semibold text-sm">126 Comments</p>
+                                <p class="text-white/60 text-xs">Join the discussion</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </section>
+
+        <!-- ===== SECTION HEADING ===== -->
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="w-6 h-[2px] bg-primary-container"></div>
+                    <span class="font-label-md text-label-md text-primary-container uppercase tracking-widest">Latest Articles</span>
+                </div>
+                <h2 class="font-headline-lg text-headline-lg text-on-background">Browse All Posts</h2>
+            </div>
+            <!-- Filter pills -->
+            <div class="hidden md:flex gap-2 flex-wrap" id="filterPills">
+                <button onclick="filterBlogs('all', this)" class="filter-pill category-badge bg-primary-container text-on-primary-container active">All Topics</button>
+                <button onclick="filterBlogs('license', this)" class="filter-pill category-badge bg-surface-container text-on-surface-variant border border-white/10 hover:border-primary-container/50 transition-all">License Tips</button>
+                <button onclick="filterBlogs('safety', this)" class="filter-pill category-badge bg-surface-container text-on-surface-variant border border-white/10 hover:border-primary-container/50 transition-all">Safety</button>
+                <button onclick="filterBlogs('beginner', this)" class="filter-pill category-badge bg-surface-container text-on-surface-variant border border-white/10 hover:border-primary-container/50 transition-all">Beginner</button>
+                <button onclick="filterBlogs('rules', this)" class="filter-pill category-badge bg-surface-container text-on-surface-variant border border-white/10 hover:border-primary-container/50 transition-all">Traffic Rules</button>
+            </div>
+        </div>
+
+        <!-- ===== BLOG GRID ===== -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14" id="blogGrid">
+
+            <!-- Card 1: Driving Test -->
+            <article class="blog-card glass-panel rounded-2xl overflow-hidden" data-category="license">
+                <a href="blog-details.html" class="block group">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="assets/images/course-training.png" alt="Driving Test Tips" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <span class="absolute top-4 left-4 category-badge bg-primary-container text-on-primary-container">
+                            <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1;">id_card</span>
+                            License Tips
+                        </span>
+                        <span class="absolute top-4 right-4 flex items-center gap-1 text-white/80 text-xs font-semibold bg-black/40 px-2 py-1 rounded-full">
+                            <span class="material-symbols-outlined text-[12px]">schedule</span> 6 min
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-headline-md text-headline-md text-on-background mb-2 group-hover:text-primary-container transition-colors leading-snug">
+                            How to Pass Your Driving Test on the First Try
+                        </h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-3">
+                            Passing the BRTA driving test on your first attempt is achievable with the right preparation. From understanding what examiners look for to mastering parking maneuvers — here's your complete success blueprint.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-full bg-primary-container/20 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-primary-container text-[14px]">person</span>
+                                </div>
+                                <div>
+                                    <p class="text-on-surface text-xs font-semibold">Md. Rafiqul Islam</p>
+                                    <p class="text-on-surface-variant text-[11px]">Apr 28, 2026</p>
+                                </div>
+                            </div>
+                            <span class="flex items-center gap-1 text-primary-container font-label-md text-label-md group-hover:gap-2 transition-all">
+                                Read More <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+
+            <!-- Card 2: Traffic Rules -->
+            <article class="blog-card glass-panel rounded-2xl overflow-hidden" data-category="rules">
+                <a href="blog-details.html" class="block group">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="assets/images/course-training.png" alt="Bangladesh Traffic Rules" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <span class="absolute top-4 left-4 category-badge bg-blue-500/80 text-white">
+                            <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1;">traffic</span>
+                            Traffic Rules
+                        </span>
+                        <span class="absolute top-4 right-4 flex items-center gap-1 text-white/80 text-xs font-semibold bg-black/40 px-2 py-1 rounded-full">
+                            <span class="material-symbols-outlined text-[12px]">schedule</span> 9 min
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-headline-md text-headline-md text-on-background mb-2 group-hover:text-primary-container transition-colors leading-snug">
+                            Understanding Bangladesh Traffic Rules & Road Signs
+                        </h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-3">
+                            Bangladesh has a comprehensive set of traffic regulations under the Road Transport Act 2018. Learn to decode road signs, lane markings, and signal sequences to drive legally and confidently.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-full bg-primary-container/20 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-primary-container text-[14px]">person</span>
+                                </div>
+                                <div>
+                                    <p class="text-on-surface text-xs font-semibold">Instructor Karim</p>
+                                    <p class="text-on-surface-variant text-[11px]">May 3, 2026</p>
+                                </div>
+                            </div>
+                            <span class="flex items-center gap-1 text-primary-container font-label-md text-label-md group-hover:gap-2 transition-all">
+                                Read More <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+
+            <!-- Card 3: Night Driving -->
+            <article class="blog-card glass-panel rounded-2xl overflow-hidden" data-category="safety">
+                <a href="blog-details.html" class="block group">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="assets/images/course-training.png" alt="Night Driving Safety" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <span class="absolute top-4 left-4 category-badge bg-purple-500/80 text-white">
+                            <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1;">nightlight</span>
+                            Safety
+                        </span>
+                        <span class="absolute top-4 right-4 flex items-center gap-1 text-white/80 text-xs font-semibold bg-black/40 px-2 py-1 rounded-full">
+                            <span class="material-symbols-outlined text-[12px]">schedule</span> 7 min
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-headline-md text-headline-md text-on-background mb-2 group-hover:text-primary-container transition-colors leading-snug">
+                            Night Driving Safety: Complete Beginner's Guide
+                        </h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-3">
+                            Driving after dark in Bangladesh presents unique challenges — from poorly lit roads to pedestrians crossing unexpectedly. Master headlight usage, speed adjustment, and fatigue management to stay safe.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-full bg-primary-container/20 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-primary-container text-[14px]">person</span>
+                                </div>
+                                <div>
+                                    <p class="text-on-surface text-xs font-semibold">Nasrin Akter</p>
+                                    <p class="text-on-surface-variant text-[11px]">May 8, 2026</p>
+                                </div>
+                            </div>
+                            <span class="flex items-center gap-1 text-primary-container font-label-md text-label-md group-hover:gap-2 transition-all">
+                                Read More <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+
+            <!-- Card 4: Documents -->
+            <article class="blog-card glass-panel rounded-2xl overflow-hidden" data-category="license">
+                <a href="blog-details.html" class="block group">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="assets/images/course-training.png" alt="Driving License Documents" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <span class="absolute top-4 left-4 category-badge bg-primary-container text-on-primary-container">
+                            <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1;">id_card</span>
+                            License Tips
+                        </span>
+                        <span class="absolute top-4 right-4 flex items-center gap-1 text-white/80 text-xs font-semibold bg-black/40 px-2 py-1 rounded-full">
+                            <span class="material-symbols-outlined text-[12px]">schedule</span> 5 min
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-headline-md text-headline-md text-on-background mb-2 group-hover:text-primary-container transition-colors leading-snug">
+                            Documents Needed for a Driving License in Bangladesh
+                        </h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-3">
+                            Confused about what paperwork to bring to the BRTA office? We've compiled a complete, up-to-date checklist of all required documents for learner permits and full driving licenses in Bangladesh.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-full bg-primary-container/20 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-primary-container text-[14px]">person</span>
+                                </div>
+                                <div>
+                                    <p class="text-on-surface text-xs font-semibold">Md. Rafiqul Islam</p>
+                                    <p class="text-on-surface-variant text-[11px]">May 10, 2026</p>
+                                </div>
+                            </div>
+                            <span class="flex items-center gap-1 text-primary-container font-label-md text-label-md group-hover:gap-2 transition-all">
+                                Read More <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+
+            <!-- Card 5: Common Mistakes -->
+            <article class="blog-card glass-panel rounded-2xl overflow-hidden" data-category="beginner">
+                <a href="blog-details.html" class="block group">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="assets/images/course-training.png" alt="Common Driving Mistakes" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <span class="absolute top-4 left-4 category-badge bg-orange-500/80 text-white">
+                            <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1;">warning</span>
+                            Beginner Advice
+                        </span>
+                        <span class="absolute top-4 right-4 flex items-center gap-1 text-white/80 text-xs font-semibold bg-black/40 px-2 py-1 rounded-full">
+                            <span class="material-symbols-outlined text-[12px]">schedule</span> 6 min
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-headline-md text-headline-md text-on-background mb-2 group-hover:text-primary-container transition-colors leading-snug">
+                            7 Common Mistakes New Drivers Make (And How to Avoid Them)
+                        </h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-3">
+                            Even after passing the test, new drivers often develop bad habits that can lead to accidents. From over-braking to incorrect mirror usage — learn the most frequent errors and proven ways to correct them early.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-full bg-primary-container/20 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-primary-container text-[14px]">person</span>
+                                </div>
+                                <div>
+                                    <p class="text-on-surface text-xs font-semibold">Nasrin Akter</p>
+                                    <p class="text-on-surface-variant text-[11px]">May 13, 2026</p>
+                                </div>
+                            </div>
+                            <span class="flex items-center gap-1 text-primary-container font-label-md text-label-md group-hover:gap-2 transition-all">
+                                Read More <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+
+            <!-- Card 6: Highway Driving -->
+            <article class="blog-card glass-panel rounded-2xl overflow-hidden" data-category="safety">
+                <a href="blog-details.html" class="block group">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="assets/images/course-training.png" alt="Highway Driving Rules" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <span class="absolute top-4 left-4 category-badge bg-green-600/80 text-white">
+                            <span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1;">speed</span>
+                            Road Safety
+                        </span>
+                        <span class="absolute top-4 right-4 flex items-center gap-1 text-white/80 text-xs font-semibold bg-black/40 px-2 py-1 rounded-full">
+                            <span class="material-symbols-outlined text-[12px]">schedule</span> 8 min
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-headline-md text-headline-md text-on-background mb-2 group-hover:text-primary-container transition-colors leading-snug">
+                            Highway Driving: Speed Limits & Rules in Bangladesh
+                        </h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-3">
+                            Bangladesh's national highways connect cities across the country, but they demand a different level of skill. Understand speed limits by vehicle category, overtaking rules, and how to handle highway emergencies safely.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-full bg-primary-container/20 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-primary-container text-[14px]">person</span>
+                                </div>
+                                <div>
+                                    <p class="text-on-surface text-xs font-semibold">Instructor Karim</p>
+                                    <p class="text-on-surface-variant text-[11px]">May 17, 2026</p>
+                                </div>
+                            </div>
+                            <span class="flex items-center gap-1 text-primary-container font-label-md text-label-md group-hover:gap-2 transition-all">
+                                Read More <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            </article>
+
+        </div>
+
+        <!-- ===== PAGINATION ===== -->
+        <div class="flex items-center justify-center gap-3">
+            <button class="pagination-btn glass-panel text-on-surface-variant hover:text-primary-container hover:border-primary-container/50 transition-all" title="Previous">
+                <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+            </button>
+            <button class="pagination-btn bg-primary-container text-on-primary-container yellow-glow font-bold" aria-current="page">1</button>
+            <button class="pagination-btn glass-panel text-on-surface-variant hover:text-primary-container transition-all">2</button>
+            <button class="pagination-btn glass-panel text-on-surface-variant hover:text-primary-container transition-all">3</button>
+            <span class="text-on-surface-variant px-1">···</span>
+            <button class="pagination-btn glass-panel text-on-surface-variant hover:text-primary-container transition-all">8</button>
+            <button class="pagination-btn glass-panel text-on-surface-variant hover:text-primary-container hover:border-primary-container/50 transition-all" title="Next">
+                <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+            </button>
+        </div>
+
+        <!-- ===== NEWSLETTER BANNER ===== -->
+        <section class="mt-20 relative rounded-2xl overflow-hidden glass-panel yellow-glow p-10 md:p-14">
+            <div class="absolute inset-0 z-0" style="background: radial-gradient(circle at 80% 50%, rgba(255,215,0,0.1) 0%, transparent 60%), radial-gradient(circle at 10% 50%, rgba(255,215,0,0.06) 0%, transparent 50%);"></div>
+            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="max-w-lg">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="material-symbols-outlined text-primary-container text-3xl" style="font-variation-settings:'FILL' 1;">mark_email_read</span>
+                        <span class="font-label-md text-label-md text-primary-container uppercase tracking-widest">Newsletter</span>
+                    </div>
+                    <h3 class="font-headline-lg text-headline-lg text-on-background mb-2">Stay Ahead on Road Safety</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Get weekly driving tips, license updates, and traffic regulation changes delivered straight to your inbox. Join 8,000+ drivers.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto min-w-[340px]">
+                    <input type="email" placeholder="Enter your email address" class="flex-1 bg-white/10 border border-white/20 rounded-full px-5 py-3 text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container/60 font-body-md text-body-md"/>
+                    <button class="bg-primary-container text-on-primary-container px-7 py-3 rounded-full font-label-md text-label-md yellow-glow hover:scale-105 transition-all whitespace-nowrap">
+                        Subscribe
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-surface-container-lowest text-on-surface-variant w-full border-t border-white/5 py-section-gap relative overflow-hidden">
+    <div class="absolute inset-0 liquid-bg opacity-30 z-0"></div>
+    <div class="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-stack-lg px-gutter relative z-10">
+        <div class="col-span-1 flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+                <img alt="Amar Gari Logo" class="h-12 w-auto opacity-80" src="assets/logo.png" style="filter: invert(1); mix-blend-mode: screen;"/>
+            </div>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-2">
+                Empowering drivers with skills, confidence, and road safety awareness. Your journey to the license starts here.
+            </p>
+            <div class="flex gap-3 mt-2">
+                <div class="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:text-primary-container hover:border-primary-container/50 transition-all cursor-pointer font-bold text-sm">fb</div>
+                <div class="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:text-primary-container hover:border-primary-container/50 transition-all cursor-pointer font-bold text-sm">ig</div>
+                <div class="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:text-primary-container hover:border-primary-container/50 transition-all cursor-pointer font-bold text-sm">yt</div>
+            </div>
+        </div>
+        <div class="col-span-1 flex flex-col gap-4">
+            <h4 class="font-headline-md text-[20px] text-on-background mb-2">Quick Links</h4>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2" href="index.html"><span class="material-symbols-outlined text-[16px]">chevron_right</span> Home</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2" href="about.html"><span class="material-symbols-outlined text-[16px]">chevron_right</span> About Us</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2" href="blog.html"><span class="material-symbols-outlined text-[16px]">chevron_right</span> Blog</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2" href="ebooks.html"><span class="material-symbols-outlined text-[16px]">chevron_right</span> E-Books</a>
+        </div>
+        <div class="col-span-1 flex flex-col gap-4">
+            <h4 class="font-headline-md text-[20px] text-on-background mb-2">Services</h4>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2" href="courses.html"><span class="material-symbols-outlined text-[16px]">chevron_right</span> Basic Driving Course</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2" href="courses.html"><span class="material-symbols-outlined text-[16px]">chevron_right</span> Advanced Training</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2" href="license-services.html"><span class="material-symbols-outlined text-[16px]">chevron_right</span> Learner License Support</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-container transition-all flex items-center gap-2" href="license-services.html"><span class="material-symbols-outlined text-[16px]">chevron_right</span> Smart Card Processing</a>
+        </div>
+        <div class="col-span-1 flex flex-col gap-4">
+            <h4 class="font-headline-md text-[20px] text-on-background mb-2">Contact Us</h4>
+            <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary-container">location_on</span>
+                <p class="font-body-md text-body-md text-on-surface-variant">House 42, Road 7, Sector 3, Uttara, Dhaka, Bangladesh</p>
+            </div>
+            <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary-container">call</span>
+                <p class="font-body-md text-body-md text-on-surface-variant">+880 1234 567890<br/>+880 0987 654321</p>
+            </div>
+            <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary-container">mail</span>
+                <p class="font-body-md text-body-md text-on-surface-variant">info@amargari.com</p>
+            </div>
+        </div>
+    </div>
+    <div class="max-w-[1280px] mx-auto px-gutter mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 relative z-10">
+        <p class="font-body-md text-[14px] text-on-surface-variant">© 2026 Amar Gari Driving Training Institute. All rights reserved.</p>
+        <div class="flex gap-6">
+            <a class="font-body-md text-[14px] text-on-surface-variant hover:text-primary-container transition-colors" href="#">Privacy Policy</a>
+            <a class="font-body-md text-[14px] text-on-surface-variant hover:text-primary-container transition-colors" href="#">Terms of Service</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobileMenu');
+        menu.classList.toggle('hidden');
+    }
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 20) {
+            nav.classList.add('bg-surface/95', 'shadow-lg');
+            nav.classList.remove('bg-surface/80');
+        } else {
+            nav.classList.remove('bg-surface/95', 'shadow-lg');
+            nav.classList.add('bg-surface/80');
+        }
+    });
+
+    // Blog filter
+    function filterBlogs(category, btn) {
+        // Update active pill
+        document.querySelectorAll('.filter-pill').forEach(p => {
+            p.classList.remove('bg-primary-container', 'text-on-primary-container');
+            p.classList.add('bg-surface-container', 'text-on-surface-variant');
+        });
+        btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+        btn.classList.add('bg-primary-container', 'text-on-primary-container');
+
+        // Filter cards
+        const cards = document.querySelectorAll('#blogGrid article');
+        cards.forEach(card => {
+            if (category === 'all' || card.dataset.category === category) {
+                card.style.display = '';
+                card.style.animation = 'fadeIn 0.4s ease forwards';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+</script>
+</body>
+</html>

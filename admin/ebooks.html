@@ -1,0 +1,411 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/><meta name="description" content="Amar Gari - Professional Driving Training Institute in Bangladesh. Learn driving safely, get license support, and practical road training.">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Amar Gari - Admin Panel - E-Books</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#131313",
+                        "on-secondary-container": "#bab8b7",
+                        "surface-container": "#1f2020",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#ffe16d",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "surface": "#131313",
+                        "on-secondary": "#313030",
+                        "on-background": "#e4e2e1",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-surface-variant": "#d0c6ab",
+                        "error": "#ffb4ab",
+                        "on-tertiary": "#2f3131",
+                        "primary-fixed-dim": "#e9c400",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-container-high": "#2a2a2a",
+                        "on-secondary-fixed-variant": "#474646",
+                        "secondary": "#c8c6c5",
+                        "surface-dim": "#131313",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-container-low": "#1b1c1c",
+                        "secondary-container": "#4a4949",
+                        "on-surface": "#e4e2e1",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-variant": "#353535",
+                        "on-primary-fixed-variant": "#544600",
+                        "primary": "#fff6df",
+                        "tertiary": "#f6f6f6",
+                        "surface-tint": "#e9c400",
+                        "on-primary": "#3a3000",
+                        "inverse-on-surface": "#303030",
+                        "outline-variant": "#4d4732",
+                        "inverse-surface": "#e4e2e1",
+                        "surface-bright": "#393939",
+                        "on-primary-container": "#705e00",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-tertiary-container": "#5e5f60",
+                        "surface-container-lowest": "#0e0e0e",
+                        "outline": "#999077",
+                        "inverse-primary": "#705d00",
+                        "tertiary-container": "#d9dada",
+                        "surface-container-highest": "#353535",
+                        "primary-container": "#ffd700",
+                        "on-primary-fixed": "#221b00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "80px",
+                        "stack-lg": "32px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Sora"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Sora"],
+                        "headline-xl": ["Sora"],
+                        "headline-lg": ["Sora"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .yellow-glow {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-full py-stack-lg bg-surface-container dark:bg-surface-container fixed left-0 top-0 w-64 border-r border-outline-variant/30 shadow-md z-40">
+<div class="px-gutter mb-stack-lg">
+<h1 class="text-headline-md font-headline-md text-primary-container">Admin Panel</h1>
+<p class="text-label-md font-label-md text-on-surface-variant mt-1">Amar Gari Institute</p>
+</div>
+<nav class="flex-1 overflow-y-auto w-full">
+<ul class="flex flex-col gap-1 w-full">
+<!-- Dashboard -->
+<li class="w-full">
+<a class="flex items-center gap-3 px-gutter py-3 text-label-md font-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                        Dashboard
+                    </a>
+</li>
+<!-- Students -->
+<li class="w-full">
+<a class="flex items-center gap-3 px-gutter py-3 text-label-md font-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                        Students
+                    </a>
+</li>
+<!-- Branches -->
+<li class="w-full">
+<a class="flex items-center gap-3 px-gutter py-3 text-label-md font-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="location_city">location_city</span>
+                        Branches
+                    </a>
+</li>
+<!-- Courses -->
+<li class="w-full">
+<a class="flex items-center gap-3 px-gutter py-3 text-label-md font-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+                        Courses
+                    </a>
+</li>
+<!-- Payments -->
+<li class="w-full">
+<a class="flex items-center gap-3 px-gutter py-3 text-label-md font-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                        Payments
+                    </a>
+</li>
+<!-- E-Books (Active) -->
+<li class="w-full">
+<a class="flex items-center gap-3 px-gutter py-3 text-label-md font-label-md bg-primary-container/10 text-primary-container border-l-4 border-primary-container hover:translate-x-1 transition-transform" href="#" style="box-shadow: 0 0 20px rgba(255,215,0,0.1);">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+                        E-Books
+                    </a>
+</li>
+<!-- Blog -->
+<li class="w-full">
+<a class="flex items-center gap-3 px-gutter py-3 text-label-md font-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="rss_feed">rss_feed</span>
+                        Blog
+                    </a>
+</li>
+<!-- Images -->
+<li class="w-full">
+<a class="flex items-center gap-3 px-gutter py-3 text-label-md font-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+                        Images
+                    </a>
+</li>
+<!-- Reports -->
+<li class="w-full">
+<a class="flex items-center gap-3 px-gutter py-3 text-label-md font-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+                        Reports
+                    </a>
+</li>
+<!-- Settings -->
+<li class="w-full">
+<a class="flex items-center gap-3 px-gutter py-3 text-label-md font-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                        Settings
+                    </a>
+</li>
+</ul>
+</nav>
+<div class="px-gutter mt-auto pt-stack-lg">
+<button class="w-full py-3 px-4 bg-primary-container text-on-primary-fixed rounded-full font-label-md text-label-md hover:scale-[1.02] transition-transform yellow-glow flex justify-center items-center gap-2">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                New Application
+            </button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 md:ml-64 p-margin-mobile md:p-gutter min-h-screen flex flex-col w-full relative overflow-hidden">
+<!-- Abstract Background Elements -->
+<div class="absolute top-0 right-0 w-96 h-96 bg-primary-container/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2"></div>
+<div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-surface-bright/20 rounded-full blur-3xl pointer-events-none translate-y-1/3 -translate-x-1/3"></div>
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-stack-md mb-stack-lg relative z-10">
+<div>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-on-background">E-Book Library</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-2 max-w-2xl">Manage study materials, traffic rule guides, and engine basics literature for your students. Monitor download metrics and keep the curriculum updated.</p>
+</div>
+<button class="shrink-0 py-3 px-6 bg-primary-container text-on-primary-fixed rounded-full font-label-md text-label-md hover:scale-[1.02] transition-transform yellow-glow flex items-center gap-2 whitespace-nowrap">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+                Upload New E-Book
+            </button>
+</header>
+<!-- Stats Overview Row -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-stack-lg relative z-10">
+<!-- Stat Card 1 -->
+<div class="glass-panel rounded-xl p-6 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center relative yellow-glow">
+<span class="material-symbols-outlined text-primary-container" data-icon="library_books">library_books</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant">Total E-Books</p>
+<p class="text-headline-md font-headline-md text-on-background">124</p>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="glass-panel rounded-xl p-6 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-primary-container" data-icon="download">download</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant">Total Downloads</p>
+<p class="text-headline-md font-headline-md text-on-background">8,402</p>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="glass-panel rounded-xl p-6 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center relative">
+<span class="material-symbols-outlined text-primary-container" data-icon="update">update</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant">Recently Added</p>
+<p class="text-headline-md font-headline-md text-on-background">12</p>
+</div>
+</div>
+</section>
+<!-- Filters & Search -->
+<section class="mb-stack-md flex flex-col md:flex-row gap-4 items-center justify-between relative z-10">
+<div class="w-full md:w-96 relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="search">search</span>
+<input class="w-full bg-white/5 border border-white/10 rounded-full py-3 pl-12 pr-4 text-body-md font-body-md text-on-background placeholder:text-on-surface-variant focus:border-primary-container focus:ring-0 transition-colors" placeholder="Search titles or categories..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 hide-scrollbar">
+<button class="px-4 py-2 rounded-full bg-primary-container/20 text-primary-container border border-primary-container/50 font-label-md text-label-md whitespace-nowrap">All Categories</button>
+<button class="px-4 py-2 rounded-full bg-white/5 text-on-surface-variant border border-white/10 font-label-md text-label-md hover:bg-white/10 transition-colors whitespace-nowrap">Traffic Rules</button>
+<button class="px-4 py-2 rounded-full bg-white/5 text-on-surface-variant border border-white/10 font-label-md text-label-md hover:bg-white/10 transition-colors whitespace-nowrap">Engine Basics</button>
+<button class="px-4 py-2 rounded-full bg-white/5 text-on-surface-variant border border-white/10 font-label-md text-label-md hover:bg-white/10 transition-colors whitespace-nowrap">Safety Protocols</button>
+</div>
+</section>
+<!-- E-Books Bento Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter relative z-10 flex-1">
+<!-- Book Card 1 -->
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group hover:border-primary-container/50 transition-colors duration-300">
+<div class="h-48 bg-surface-container-high relative overflow-hidden">
+<img alt="Book Cover" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" data-alt="A close up shot of an open book lying on a dark textured surface. Soft, moody lighting illuminates the pages, highlighting the text and creating a sense of quiet study. The aesthetic is modern and sophisticated, utilizing deep charcoal tones with warm, inviting highlights. This image perfectly fits a premium digital library interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYPwcyFWDJ3PUlkpj0p-zEZ8y6-W4FaF6h-bKwMsQTEFYik1_A81yptip2Y6dx4oD-pAdpPqeB8oUxrPfYDMzoM2-p6D-nNgnXCI_ydbuRDvJcpbHOLHdXd-lE3gEqoIJ355FvF9NmgFHpqAlAkq3WUqD6ifm9jQ2hl79B1pYLkp3fvZF4u4T30_xUPZ5EPMcYA-hldPziFGZM4eIcbnmY5xCq-w7Z3CIyQe1tifwcYankI1HumpDNdYI0VC7wX-vWqHN4nrcgTPs"/>
+<div class="absolute top-3 right-3 bg-background/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="text-label-md font-label-md text-on-background text-[10px]">NEW</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<span class="text-primary-container font-label-md text-[12px] uppercase tracking-wider">Traffic Rules</span>
+<button class="text-on-surface-variant hover:text-primary-container transition-colors"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</div>
+<h3 class="text-body-lg font-body-lg text-on-background font-semibold leading-tight mb-2 flex-1">Comprehensive Guide to City Driving Laws 2024</h3>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-white/5">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="download">download</span>
+<span class="text-label-md font-label-md text-[12px]">1.2k</span>
+</div>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary-container/20 hover:text-primary-container transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-error/20 hover:text-error transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Book Card 2 -->
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group hover:border-primary-container/50 transition-colors duration-300">
+<div class="h-48 bg-surface-container-high relative overflow-hidden">
+<img alt="Book Cover" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" data-alt="A sleek, modern dashboard of a high-performance vehicle seen from the driver's perspective at night. The instruments glow with a warm amber light against deep black panels, creating a cinematic, automotive mood. The aesthetic is luxurious and technical, aligning perfectly with a premium driving instruction theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFXBHY92Nl514cnpAqa7LivIDhfFrUCP-rU63eUdTuM-bXxZ8r5LyRIITeCvWrNNpBqfPN8Ik43Uganci4LcMSrdqp3vq6HrHH9hjPH1av19_lj-VlDXtT2wkkT8IUXp7-ORsvmjxBafumGbcXV-ptLLaZTXNkXjMhakWl_6EriT7MrQGZyVhk4lIM3agdrKO8uH56hY0Usb-hFxmGmgTY79Yhb9FasVcYihGnBmLIrR8vhXvci9s0TildI_u5zAI6_ZYmlg9DoNU"/>
+<div class="absolute top-3 right-3 bg-background/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 flex items-center gap-1">
+<span class="text-label-md font-label-md text-on-background text-[10px]">PDF</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<span class="text-primary-container font-label-md text-[12px] uppercase tracking-wider">Engine Basics</span>
+<button class="text-on-surface-variant hover:text-primary-container transition-colors"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</div>
+<h3 class="text-body-lg font-body-lg text-on-background font-semibold leading-tight mb-2 flex-1">Internal Combustion: Maintenance &amp; Safety</h3>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-white/5">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="download">download</span>
+<span class="text-label-md font-label-md text-[12px]">854</span>
+</div>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary-container/20 hover:text-primary-container transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-error/20 hover:text-error transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Book Card 3 -->
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group hover:border-primary-container/50 transition-colors duration-300">
+<div class="h-48 bg-surface-container-high relative overflow-hidden flex items-center justify-center border-b border-white/10">
+<span class="material-symbols-outlined text-6xl text-surface-variant group-hover:scale-110 transition-transform duration-500" data-icon="menu_book">menu_book</span>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<span class="text-primary-container font-label-md text-[12px] uppercase tracking-wider">Safety Protocols</span>
+<button class="text-on-surface-variant hover:text-primary-container transition-colors"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</div>
+<h3 class="text-body-lg font-body-lg text-on-background font-semibold leading-tight mb-2 flex-1">Defensive Driving Techniques Level 1</h3>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-white/5">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="download">download</span>
+<span class="text-label-md font-label-md text-[12px]">2.1k</span>
+</div>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary-container/20 hover:text-primary-container transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-error/20 hover:text-error transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Book Card 4 -->
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group hover:border-primary-container/50 transition-colors duration-300">
+<div class="h-48 bg-surface-container-high relative overflow-hidden">
+<img alt="Book Cover" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" data-alt="An expansive view of an empty, winding road cutting through a dramatic, dusky landscape. The sky is a gradient of deep indigo and soft twilight hues. The overall tone is calm, vast, and atmospheric, evoking a sense of journey and mastery over the terrain, fitting a modern digital aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_xeGV2ebqnJeSbudhMo8QwEAMifFijhnQcJguDvKBXVG76nZngftSKbcjEAts3diC5c5H7xtHHBn8Sb801HWTQiiz2ZB3RNdZXxPJXuG5JryysSEvqjWitZbF3up9o8o33ypsFY-PGuIZ8nep-tABQNRqCrADHBczUd4Il6bUBSX2FJlIzeD-jgok5jf9CEzvQeiJeeyHKEhRHe88exz61ofCDV5-ZWJksvKXS6XdCIzhCx7ErWAyePaBS061OCVdqh9g2XJjrNk"/>
+<div class="absolute top-3 right-3 bg-background/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 flex items-center gap-1">
+<span class="text-label-md font-label-md text-on-background text-[10px]">EPUB</span>
+</div>
+</div>
+<div class="p-5 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-2">
+<span class="text-primary-container font-label-md text-[12px] uppercase tracking-wider">Advanced</span>
+<button class="text-on-surface-variant hover:text-primary-container transition-colors"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</div>
+<h3 class="text-body-lg font-body-lg text-on-background font-semibold leading-tight mb-2 flex-1">Highway Navigation &amp; High-Speed Safety</h3>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-white/5">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="download">download</span>
+<span class="text-label-md font-label-md text-[12px]">432</span>
+</div>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary-container/20 hover:text-primary-container transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-error/20 hover:text-error transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pagination (Simple implementation) -->
+<div class="flex justify-center items-center gap-2 mt-stack-lg relative z-10 pb-stack-lg">
+<button class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-on-surface-variant hover:text-primary-container transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-primary-container text-on-primary-fixed font-label-md flex items-center justify-center yellow-glow">1</button>
+<button class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-on-surface-variant hover:text-primary-container transition-colors font-label-md">2</button>
+<button class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-on-surface-variant hover:text-primary-container transition-colors font-label-md">3</button>
+<span class="text-on-surface-variant px-2">...</span>
+<button class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</main>
+<style>
+        /* Hide scrollbar for category filters */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

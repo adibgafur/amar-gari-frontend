@@ -1,0 +1,385 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/><meta name="description" content="Amar Gari - Professional Driving Training Institute in Bangladesh. Learn driving safely, get license support, and practical road training.">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Amar Gari - Student Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#e9c400",
+                      "on-primary-container": "#705e00",
+                      "on-surface": "#e4e2e1",
+                      "inverse-primary": "#705d00",
+                      "surface-container": "#1f2020",
+                      "tertiary-fixed": "#e2e2e2",
+                      "background": "#131313",
+                      "secondary": "#c8c6c5",
+                      "on-background": "#e4e2e1",
+                      "secondary-container": "#4a4949",
+                      "error": "#ffb4ab",
+                      "tertiary": "#f6f6f6",
+                      "surface-container-high": "#2a2a2a",
+                      "on-tertiary-container": "#5e5f60",
+                      "surface-dim": "#131313",
+                      "outline": "#999077",
+                      "secondary-fixed": "#e5e2e1",
+                      "primary-fixed-dim": "#e9c400",
+                      "primary": "#fff6df",
+                      "on-primary-fixed-variant": "#544600",
+                      "on-primary": "#3a3000",
+                      "inverse-on-surface": "#303030",
+                      "surface": "#131313",
+                      "surface-variant": "#353535",
+                      "surface-container-low": "#1b1c1c",
+                      "on-tertiary-fixed-variant": "#454747",
+                      "tertiary-fixed-dim": "#c6c6c7",
+                      "tertiary-container": "#d9dada",
+                      "surface-container-highest": "#353535",
+                      "primary-container": "#ffd700",
+                      "on-secondary-container": "#bab8b7",
+                      "on-surface-variant": "#d0c6ab",
+                      "on-secondary": "#313030",
+                      "on-tertiary-fixed": "#1a1c1c",
+                      "on-error-container": "#ffdad6",
+                      "on-error": "#690005",
+                      "on-tertiary": "#2f3131",
+                      "on-secondary-fixed": "#1c1b1b",
+                      "on-primary-fixed": "#221b00",
+                      "primary-fixed": "#ffe16d",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "outline-variant": "#4d4732",
+                      "error-container": "#93000a",
+                      "surface-bright": "#393939",
+                      "inverse-surface": "#e4e2e1",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-secondary-fixed-variant": "#474646"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "stack-lg": "32px",
+                      "section-gap": "80px",
+                      "stack-sm": "8px",
+                      "stack-md": "16px",
+                      "margin-mobile": "20px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Sora"],
+                      "headline-xl": ["Sora"],
+                      "headline-lg-mobile": ["Sora"],
+                      "headline-lg": ["Sora"],
+                      "label-md": ["Hanken Grotesk"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "body-md": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #121212;
+            color: #e4e2e1;
+            /* Liquid minimalist background accents */
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(255, 215, 0, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.02) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+        
+        .glass-panel-level-1 {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glow-yellow {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+        
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        
+        /* Hide scrollbar for clean liquid look */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.02);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,215,0,0.3);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+<!-- TopNavBar (Mobile Only) -->
+<header class="md:hidden sticky top-0 z-50 flex justify-between items-center px-margin-mobile w-full h-20 bg-surface/80 backdrop-blur-xl dark:bg-surface/80 bg-gradient-to-b from-surface to-transparent shadow-none">
+<div class="font-headline-md text-headline-md font-bold text-primary-container dark:text-primary-container">Amar Gari</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<img alt="Student Profile Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant/30" data-alt="A close-up portrait of a professional student with a neutral expression, set against a dark background with subtle warm lighting. The image captures a clean, modern aesthetic suitable for a premium educational platform avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtIm_hLfmi06DxLWE_vv0dCgZkleEaKM6cG7gDxT-UTZ0xJVX5YiMal4aYPxbZwkJXjxQ7RkU7ezmgWMWBOX6dqKM6ARDqTfwi3IJeCRfsRMu2VAm4jIIbs_vGul6M9VeSGw55Yl6Uv17Lc0nAJtyb9Eo5uXPnLaJhbmHklzlS64X2_0g5YYrJbrX94gHueLn3LsH-t3nD0v5TF2VAjrNzJY63H4mEQ-sNEovqzcE0Srh5Yd3rfFPyZmo1oGkq-lSOW4zuHOxlnJk"/>
+</div>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 py-stack-lg bg-surface-container-low/60 backdrop-blur-xl dark:bg-surface-container-low/60 border-r border-outline-variant/10 shadow-xl z-40">
+<div class="px-6 mb-8 flex flex-col gap-4">
+<div class="font-headline-md text-headline-md font-bold text-primary-container">Amar Gari</div>
+<div class="flex items-center gap-3 mt-4 glass-panel-level-1 p-3 rounded-lg border-l-2 border-primary-container">
+<img alt="Student Profile" class="w-10 h-10 rounded-full object-cover" data-alt="A close-up portrait of a professional student with a neutral expression, set against a dark background with subtle warm lighting. The image captures a clean, modern aesthetic suitable for a premium educational platform avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd3dBerH9LuJtrAgGDZZaa3cHbNoWRvfSlbk5UDCCcX0hSy8K8keyZZkzdo8713ASaNR-Ni1HfMDyV8qECfzd4oRs7fgi_aIje-y7xO4Qg4i_hmiOnV6r01YAerr08FEFFCBwegIRao6A8IvVPWlxmu242tLD7FhaYhRjxLINUb8rJSFbUBLcikHN8Fw3dan2sGF1Hm1qiogXl-PKl-abswLzBbCr4e5F9FdKv914ywbZ9-kRqNgnJg77MHeA7I_bGJs6RE38ne0Q"/>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Amar Gari Student</div>
+<div class="text-[12px] text-on-surface-variant">Pro Learner</div>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-4 flex flex-col gap-2">
+<!-- Active Tab -->
+<a class="flex items-center gap-stack-md bg-secondary-container/30 text-primary-container border-l-4 border-primary-container py-3 px-4 rounded-r-lg Active: translate-x-1 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                Overview
+            </a>
+<!-- Inactive Tabs -->
+<a class="flex items-center gap-stack-md text-on-surface-variant py-3 px-4 hover:bg-surface-variant/20 hover:text-primary-container transition-all duration-200 rounded-r-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">school</span>
+                My Courses
+            </a>
+<a class="flex items-center gap-stack-md text-on-surface-variant py-3 px-4 hover:bg-surface-variant/20 hover:text-primary-container transition-all duration-200 rounded-r-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">event_available</span>
+                Live Sessions
+            </a>
+<a class="flex items-center gap-stack-md text-on-surface-variant py-3 px-4 hover:bg-surface-variant/20 hover:text-primary-container transition-all duration-200 rounded-r-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+                Materials
+            </a>
+<a class="flex items-center gap-stack-md text-on-surface-variant py-3 px-4 hover:bg-surface-variant/20 hover:text-primary-container transition-all duration-200 rounded-r-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+                Support
+            </a>
+</div>
+<div class="px-4 mt-auto pt-6 border-t border-outline-variant/10 flex flex-col gap-2">
+<button class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-3 rounded-full glow-yellow hover:scale-[1.02] transition-transform mb-4">Go Pro</button>
+<a class="flex items-center gap-stack-md text-on-surface-variant py-2 px-4 hover:bg-surface-variant/20 hover:text-primary-container transition-all duration-200 rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-stack-md text-on-surface-variant py-2 px-4 hover:bg-surface-variant/20 hover:text-primary-container transition-all duration-200 rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-margin-mobile md:p-gutter lg:p-stack-lg max-w-container-max mx-auto w-full pb-32 md:pb-12">
+<!-- Welcome Section -->
+<section class="mb-stack-lg animate-[fadeIn_0.5s_ease-out]">
+<h1 class="font-headline-lg-mobile md:font-headline-xl text-headline-lg-mobile md:text-headline-xl text-on-surface mb-2">Welcome back, Rakibul!</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">local_taxi</span>
+                Ready to hit the road today?
+            </p>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Overall Progress (Spans 8 cols on desktop) -->
+<div class="md:col-span-8 glass-panel-level-1 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-8 relative overflow-hidden group">
+<!-- Abstract background decoration -->
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-primary-container/5 rounded-full blur-2xl group-hover:bg-primary-container/10 transition-all duration-500"></div>
+<div class="relative w-32 h-32 flex-shrink-0">
+<svg class="w-full h-full" viewbox="0 0 100 100">
+<circle class="text-surface-variant stroke-current" cx="50" cy="50" fill="transparent" r="40" stroke-width="8"></circle>
+<circle class="text-primary-container progress-ring__circle stroke-current" cx="50" cy="50" fill="transparent" r="40" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center flex-col">
+<span class="font-headline-lg text-headline-lg text-on-surface">75%</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 z-10 text-center md:text-left">
+<h2 class="font-headline-md text-headline-md text-on-surface">Standard Driving Package</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">You are making excellent progress. Just 5 more practical lessons before your final evaluation.</p>
+<div class="mt-4 flex gap-3 justify-center md:justify-start">
+<button class="bg-primary-container text-on-primary-container font-label-md text-label-md px-6 py-2 rounded-full glow-yellow hover:scale-[1.02] transition-transform">Resume Course</button>
+</div>
+</div>
+</div>
+<!-- Theory Exam Status (Spans 4 cols on desktop) -->
+<div class="md:col-span-4 glass-panel-level-1 rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between">
+<div class="absolute top-0 right-0 p-4">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center glow-yellow">
+<span class="material-symbols-outlined text-primary-container">verified</span>
+</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">Theory Exam</div>
+<h3 class="font-headline-md text-headline-md text-primary-container">Ready to take</h3>
+</div>
+<div class="mt-6">
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">You have completed all mandatory theory modules.</p>
+<button class="w-full bg-transparent border-[1.5px] border-primary-container text-primary-container font-label-md text-label-md py-2 rounded-full hover:bg-primary-container/10 transition-colors">Book Exam</button>
+</div>
+</div>
+<!-- Upcoming Session -->
+<div class="md:col-span-6 lg:col-span-4 glass-panel-level-1 rounded-2xl p-6">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-xl bg-surface-variant/50 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">calendar_clock</span>
+</div>
+<span class="bg-primary-container/20 text-primary-container font-label-md text-label-md px-3 py-1 rounded-full text-xs">Upcoming</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">City Driving Basics</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">With Instructor Ahmed M.</p>
+<div class="flex flex-col gap-3 mt-4 border-t border-outline-variant/20 pt-4">
+<div class="flex items-center gap-3 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+                        Today, 3:00 PM - 4:30 PM
+                    </div>
+<div class="flex items-center gap-3 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                        Gulshan Training Center
+                    </div>
+</div>
+</div>
+<!-- Lessons Completed -->
+<div class="md:col-span-6 lg:col-span-4 glass-panel-level-1 rounded-2xl p-6 flex flex-col justify-center">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-xl bg-surface-variant/50 flex items-center justify-center glow-yellow">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Practical Lessons</div>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-headline-xl text-headline-xl text-on-surface">15</span>
+<span class="font-headline-md text-headline-md text-on-surface-variant">/ 20</span>
+</div>
+<div class="w-full bg-surface-variant/50 h-2 rounded-full mt-6 overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+<!-- Quick Resources -->
+<div class="md:col-span-12 lg:col-span-4 glass-panel-level-1 rounded-2xl p-6">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">menu_book</span>
+                    Resources
+                </h3>
+<div class="flex flex-col gap-3">
+<a class="flex items-center justify-between p-3 rounded-xl bg-surface-variant/30 hover:bg-surface-variant/50 transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-container transition-colors">import_contacts</span>
+<span class="font-label-md text-label-md text-on-surface">Traffic Rules E-Book</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-3 rounded-xl bg-surface-variant/30 hover:bg-surface-variant/50 transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-container transition-colors">ondemand_video</span>
+<span class="font-label-md text-label-md text-on-surface">Parallel Parking Guide</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-3 rounded-xl bg-surface-variant/30 hover:bg-surface-variant/50 transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-container transition-colors">quiz</span>
+<span class="font-label-md text-label-md text-on-surface">Mock Theory Tests</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Recent Activity List (Spans full width) -->
+<div class="md:col-span-12 glass-panel-level-1 rounded-2xl p-6 mt-4">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Activity</h3>
+<a class="font-label-md text-label-md text-primary-container hover:underline" href="#">View All</a>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Activity Item -->
+<div class="flex items-center gap-4 py-3 border-b border-outline-variant/10 last:border-0">
+<div class="w-10 h-10 rounded-full bg-surface-variant/50 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">check_circle</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md text-on-surface">Completed Theory Module 4</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Road Signs &amp; Markings</p>
+</div>
+<div class="font-label-md text-label-md text-on-surface-variant text-sm text-right">
+                            Yesterday
+                        </div>
+</div>
+<!-- Activity Item -->
+<div class="flex items-center gap-4 py-3 border-b border-outline-variant/10 last:border-0">
+<div class="w-10 h-10 rounded-full bg-surface-variant/50 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">directions_car</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md text-on-surface">Practical Lesson 14</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Highway Driving</p>
+</div>
+<div class="font-label-md text-label-md text-on-surface-variant text-sm text-right">
+                            Oct 24, 2023
+                        </div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe pt-2 bg-surface/90 backdrop-blur-lg dark:bg-surface/90 border-t border-outline-variant/10 shadow-2xl rounded-t-xl h-[80px]">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl py-2 px-6 shadow-[0_0_20px_rgba(255,215,0,0.2)] Active: scale-90 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2 px-6 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-md text-[10px] mt-1">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2 px-6 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md text-[10px] mt-1">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2 px-6 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-[10px] mt-1">Settings</span>
+</a>
+</nav>
+<script>
+        // Simple script to handle safe area padding for mobile bottom nav
+        document.addEventListener('DOMContentLoaded', () => {
+            const bottomNav = document.querySelector('.pb-safe');
+            if (bottomNav && CSS.supports('padding-bottom: env(safe-area-inset-bottom)')) {
+                bottomNav.style.paddingBottom = 'calc(env(safe-area-inset-bottom) + 0.5rem)';
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,577 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monthly Report – Uttara Branch | Amar Gari</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: { extend: {
+        colors: { "on-tertiary":"#2f3131","outline-variant":"#4d4732","outline":"#999077","secondary-fixed":"#e5e2e1","surface-variant":"#353535","on-secondary":"#313030","primary":"#fff6df","surface-container":"#1f2020","surface-container-low":"#1b1c1c","on-primary-fixed-variant":"#544600","tertiary-container":"#d9dada","on-error":"#690005","secondary-container":"#4a4949","on-tertiary-fixed":"#1a1c1c","surface-bright":"#393939","on-surface-variant":"#d0c6ab","on-tertiary-fixed-variant":"#454747","primary-container":"#ffd700","on-secondary-container":"#bab8b7","secondary-fixed-dim":"#c8c6c5","on-background":"#e4e2e1","secondary":"#c8c6c5","on-secondary-fixed":"#1c1b1b","on-primary-fixed":"#221b00","on-primary":"#3a3000","surface-container-lowest":"#0e0e0e","tertiary-fixed-dim":"#c6c6c7","on-surface":"#e4e2e1","surface":"#131313","inverse-primary":"#705d00","inverse-surface":"#e4e2e1","surface-dim":"#131313","tertiary-fixed":"#e2e2e2","on-primary-container":"#705e00","surface-container-highest":"#353535","primary-fixed-dim":"#e9c400","tertiary":"#f6f6f6","error-container":"#93000a","on-secondary-fixed-variant":"#474646","surface-tint":"#e9c400","background":"#131313","inverse-on-surface":"#303030","on-error-container":"#ffdad6","on-tertiary-container":"#5e5f60","primary-fixed":"#ffe16d","surface-container-high":"#2a2a2a","error":"#ffb4ab" },
+        borderRadius: { DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px","2xl":"1.5rem" },
+        fontFamily: { "headline-lg":["Sora"],"body-md":["Hanken Grotesk"],"headline-md":["Sora"],"headline-lg-mobile":["Sora"],"body-lg":["Hanken Grotesk"],"label-md":["Hanken Grotesk"],"headline-xl":["Sora"] },
+        fontSize: { "headline-lg":["32px",{lineHeight:"1.2",fontWeight:"700"}],"body-md":["16px",{lineHeight:"1.6",fontWeight:"400"}],"headline-md":["24px",{lineHeight:"1.3",fontWeight:"600"}],"headline-lg-mobile":["28px",{lineHeight:"1.2",fontWeight:"700"}],"body-lg":["18px",{lineHeight:"1.6",fontWeight:"400"}],"label-md":["14px",{lineHeight:"1.2",letterSpacing:"0.05em",fontWeight:"600"}],"headline-xl":["48px",{lineHeight:"1.1",letterSpacing:"-0.02em",fontWeight:"700"}] }
+      }}
+    }
+  </script>
+  <style>
+    .glass-panel { background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+    .glass-modal { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+    .yellow-glow { box-shadow: 0 0 20px rgba(255,215,0,0.2); }
+    .yellow-glow-hover:hover { box-shadow: 0 0 25px rgba(255,215,0,0.3); }
+    .liquid-bg { background: radial-gradient(circle at top right,rgba(255,215,0,0.05) 0%,transparent 40%),radial-gradient(circle at bottom left,rgba(255,215,0,0.03) 0%,transparent 40%); }
+    .sidebar-link { display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:12px; font-family:'Hanken Grotesk',sans-serif; font-size:14px; font-weight:500; color:#d0c6ab; transition:all 0.2s; }
+    .sidebar-link:hover { background:rgba(255,255,255,0.06); color:#e4e2e1; }
+    .sidebar-link.active { background:rgba(255,215,0,0.12); color:#ffd700; }
+    .sidebar-link .material-symbols-outlined { font-size:20px; }
+    .status-badge { display:inline-flex; align-items:center; padding:3px 10px; border-radius:9999px; font-size:12px; font-weight:600; letter-spacing:0.04em; }
+    .bar-chart-bar { border-radius: 6px 6px 0 0; transition: all 0.3s; position: relative; }
+    .bar-chart-bar:hover { filter: brightness(1.2); }
+    .bar-chart-bar:hover::after { content: attr(data-value); position: absolute; top: -24px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.1); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 600; color: #e4e2e1; white-space: nowrap; }
+    ::-webkit-scrollbar { width:6px; } ::-webkit-scrollbar-track { background:#131313; } ::-webkit-scrollbar-thumb { background:#353535; border-radius:3px; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md liquid-bg min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-full w-64 bg-surface-container-low border-r border-outline-variant/30 flex flex-col z-40 overflow-y-auto">
+    <div class="p-6 border-b border-outline-variant/30">
+      <img src="../assets/logo.png" style="filter: invert(1); mix-blend-mode: screen;" alt="Amar Gari Logo" class="h-8 w-auto" />
+      <div class="mt-3">
+        <p class="font-headline-md text-[13px] text-primary-container font-semibold leading-tight">Uttara Branch Manager</p>
+        <p class="font-label-md text-label-md text-on-surface-variant mt-0.5">Uttara, Dhaka</p>
+      </div>
+    </div>
+    <nav class="flex-1 p-3 space-y-1">
+      <a href="dashboard.html" class="sidebar-link"><span class="material-symbols-outlined">dashboard</span>Dashboard</a>
+      <a href="admissions.html" class="sidebar-link"><span class="material-symbols-outlined">how_to_reg</span>Admissions</a>
+      <a href="students.html" class="sidebar-link"><span class="material-symbols-outlined">group</span>Students</a>
+      <a href="payments.html" class="sidebar-link"><span class="material-symbols-outlined">payments</span>Payments</a>
+      <a href="online-students.html" class="sidebar-link"><span class="material-symbols-outlined">laptop</span>Online Students</a>
+      <a href="discounts.html" class="sidebar-link"><span class="material-symbols-outlined">local_offer</span>Discounts</a>
+      <a href="monthly-report.html" class="sidebar-link active"><span class="material-symbols-outlined">bar_chart</span>Monthly Report</a>
+      <div class="pt-4 border-t border-outline-variant/30 mt-4 space-y-1">
+        <a href="profile.html" class="sidebar-link"><span class="material-symbols-outlined">manage_accounts</span>Profile</a>
+        <a href="../index.html" class="sidebar-link text-error hover:text-error hover:bg-error/10"><span class="material-symbols-outlined">logout</span>Logout</a>
+      </div>
+    </nav>
+    <div class="p-4">
+      <div class="glass-panel rounded-xl p-3 text-center">
+        <span class="material-symbols-outlined text-primary-container text-2xl">location_on</span>
+        <p class="text-label-md font-label-md text-on-surface-variant mt-1">Branch Access Only</p>
+        <p class="text-[11px] text-on-surface-variant/60 mt-0.5">Uttara, Dhaka</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="md:ml-64 min-h-screen">
+
+    <!-- TOP BAR -->
+    <div class="sticky top-0 z-30 glass-panel border-b border-outline-variant/30 px-6 py-4 flex items-center justify-between">
+      <div>
+        <h1 class="font-headline-md text-headline-md text-on-surface">Monthly Report</h1>
+        <p class="text-label-md font-label-md text-on-surface-variant mt-0.5">Uttara Branch · Dhaka</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-label-md font-label-md text-on-surface-variant hidden sm:block">Wed, 20 May 2026</span>
+        <div class="w-9 h-9 rounded-full bg-primary-container/10 border border-primary-container/30 flex items-center justify-center">
+          <span class="material-symbols-outlined text-primary-container text-[20px]">person</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-6 space-y-6">
+
+      <!-- Date Range Picker & Branch Notice -->
+      <div class="flex flex-wrap items-center gap-4">
+        <div class="glass-panel rounded-2xl p-4 flex flex-wrap items-end gap-4 flex-1">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-label-md font-label-md text-on-surface-variant">Month</label>
+            <select id="monthSelect" onchange="updateReport()" class="bg-surface-container border border-outline-variant/50 rounded-xl px-3 py-2 text-on-surface text-[14px] focus:outline-none focus:border-primary-container/60">
+              <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+              <option value="4">April</option><option value="5" selected>May</option><option value="6">June</option>
+              <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+              <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-label-md font-label-md text-on-surface-variant">Year</label>
+            <select id="yearSelect" onchange="updateReport()" class="bg-surface-container border border-outline-variant/50 rounded-xl px-3 py-2 text-on-surface text-[14px] focus:outline-none focus:border-primary-container/60">
+              <option value="2024">2024</option><option value="2025">2025</option><option value="2026" selected>2026</option>
+            </select>
+          </div>
+          <button onclick="updateReport()" class="flex items-center gap-2 bg-primary-container text-on-primary-container px-5 py-2 rounded-full font-label-md text-label-md yellow-glow hover:brightness-110 transition-all">
+            <span class="material-symbols-outlined text-[18px]">refresh</span> Generate
+          </button>
+          <div class="ml-auto flex items-center gap-2 bg-primary-container/10 border border-primary-container/30 rounded-full px-3 py-1.5">
+            <span class="material-symbols-outlined text-primary-container text-[16px]">lock</span>
+            <span class="text-primary-container text-[12px] font-semibold">Uttara Branch Only</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-panel rounded-2xl p-5 yellow-glow">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-blue-400 text-xl">how_to_reg</span>
+            </div>
+            <p class="text-label-md font-label-md text-on-surface-variant">New Admissions</p>
+          </div>
+          <p class="font-headline-md text-headline-md text-on-surface" id="statAdmissions">28</p>
+          <p class="text-[12px] text-green-400 mt-1 flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">trending_up</span>+5 from Apr</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-5">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-green-400 text-xl">payments</span>
+            </div>
+            <p class="text-label-md font-label-md text-on-surface-variant">Total Payments</p>
+          </div>
+          <p class="font-headline-md text-headline-md text-on-surface" id="statPayments">৳1,24,500</p>
+          <p class="text-[12px] text-green-400 mt-1 flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">trending_up</span>+12%</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-5">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-error/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-error text-xl">warning</span>
+            </div>
+            <p class="text-label-md font-label-md text-on-surface-variant">Due Amount</p>
+          </div>
+          <p class="font-headline-md text-headline-md text-error" id="statDue">৳34,200</p>
+          <p class="text-[12px] text-error/70 mt-1">8 students</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-5">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary-container text-xl">verified</span>
+            </div>
+            <p class="text-label-md font-label-md text-on-surface-variant">Completed</p>
+          </div>
+          <p class="font-headline-md text-headline-md text-on-surface" id="statCompleted">12</p>
+          <p class="text-[12px] text-primary-container/70 mt-1">Students graduated</p>
+        </div>
+      </div>
+
+      <!-- Charts Section -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Weekly Income Bar Chart -->
+        <div class="glass-panel rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h2 class="font-headline-md text-[17px] text-on-surface font-semibold">Weekly Income</h2>
+              <p class="text-[12px] text-on-surface-variant mt-0.5">May 2026 · Uttara Branch</p>
+            </div>
+            <span class="text-label-md font-label-md text-primary-container">৳1,24,500 total</span>
+          </div>
+          <div class="flex items-end gap-3 h-40 mt-4">
+            <div class="flex flex-col items-center gap-2 flex-1">
+              <div class="bar-chart-bar w-full bg-primary-container/60 hover:bg-primary-container" style="height:52%;" data-value="৳28,000"></div>
+              <span class="text-[11px] text-on-surface-variant">Wk 1</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 flex-1">
+              <div class="bar-chart-bar w-full bg-primary-container/70 hover:bg-primary-container" style="height:78%;" data-value="৳42,500"></div>
+              <span class="text-[11px] text-on-surface-variant">Wk 2</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 flex-1">
+              <div class="bar-chart-bar w-full bg-primary-container hover:bg-primary-container/90" style="height:100%;" data-value="৳54,000"></div>
+              <span class="text-[11px] text-on-surface-variant font-semibold text-primary-container">Wk 3 ↑</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 flex-1">
+              <div class="bar-chart-bar w-full bg-primary-container/30 hover:bg-primary-container/50" style="height:20%;" data-value="৳11,500 (so far)"></div>
+              <span class="text-[11px] text-on-surface-variant">Wk 4</span>
+            </div>
+          </div>
+          <div class="mt-4 pt-4 border-t border-outline-variant/30 grid grid-cols-4 gap-2 text-center">
+            <div><p class="text-on-surface text-[13px] font-semibold">৳28K</p><p class="text-on-surface-variant text-[11px]">Week 1</p></div>
+            <div><p class="text-on-surface text-[13px] font-semibold">৳42.5K</p><p class="text-on-surface-variant text-[11px]">Week 2</p></div>
+            <div><p class="text-primary-container text-[13px] font-semibold">৳54K</p><p class="text-on-surface-variant text-[11px]">Week 3</p></div>
+            <div><p class="text-on-surface-variant text-[13px] font-semibold">৳11.5K</p><p class="text-on-surface-variant text-[11px]">Week 4</p></div>
+          </div>
+        </div>
+
+        <!-- Course Enrollment Distribution -->
+        <div class="glass-panel rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h2 class="font-headline-md text-[17px] text-on-surface font-semibold">Course Enrollment</h2>
+              <p class="text-[12px] text-on-surface-variant mt-0.5">Distribution · May 2026</p>
+            </div>
+            <span class="text-label-md font-label-md text-on-surface-variant">28 students</span>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between mb-1.5">
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-full bg-blue-400"></div>
+                  <span class="text-[13px] text-on-surface">Basic Car Driving</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[13px] text-on-surface font-semibold">12</span>
+                  <span class="text-[12px] text-on-surface-variant ml-1">43%</span>
+                </div>
+              </div>
+              <div class="h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+                <div class="h-full bg-blue-400 rounded-full transition-all duration-700" style="width:43%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1.5">
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                  <span class="text-[13px] text-on-surface">Advance Car</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[13px] text-on-surface font-semibold">8</span>
+                  <span class="text-[12px] text-on-surface-variant ml-1">29%</span>
+                </div>
+              </div>
+              <div class="h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+                <div class="h-full bg-green-400 rounded-full transition-all duration-700" style="width:29%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1.5">
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-full bg-primary-container"></div>
+                  <span class="text-[13px] text-on-surface">Professional Driving</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[13px] text-on-surface font-semibold">5</span>
+                  <span class="text-[12px] text-on-surface-variant ml-1">18%</span>
+                </div>
+              </div>
+              <div class="h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+                <div class="h-full bg-primary-container rounded-full transition-all duration-700" style="width:18%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1.5">
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-full bg-orange-400"></div>
+                  <span class="text-[13px] text-on-surface">Motorcycle</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[13px] text-on-surface font-semibold">3</span>
+                  <span class="text-[12px] text-on-surface-variant ml-1">11%</span>
+                </div>
+              </div>
+              <div class="h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+                <div class="h-full bg-orange-400 rounded-full transition-all duration-700" style="width:11%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Donut-style visual -->
+          <div class="mt-5 pt-4 border-t border-outline-variant/30">
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="flex-1 h-5 bg-surface-container-highest rounded-full overflow-hidden flex">
+                <div class="h-full bg-blue-400" style="width:43%" title="Basic Car 43%"></div>
+                <div class="h-full bg-green-400" style="width:29%" title="Advance 29%"></div>
+                <div class="h-full bg-primary-container" style="width:18%" title="Professional 18%"></div>
+                <div class="h-full bg-orange-400" style="width:10%" title="Motorcycle 10%"></div>
+              </div>
+            </div>
+            <p class="text-[11px] text-on-surface-variant/60 mt-1.5">Combined enrollment bar · hover each segment for details</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Tables -->
+      <!-- 1. Admission Summary -->
+      <div class="glass-panel rounded-2xl overflow-hidden">
+        <div class="p-5 border-b border-outline-variant/30">
+          <h2 class="font-headline-md text-[18px] text-on-surface font-semibold">Admission Summary</h2>
+          <p class="text-[12px] text-on-surface-variant mt-0.5">Enrolment breakdown by date · May 2026</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="border-b border-outline-variant/30 bg-surface-container/50">
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Date</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Students</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Basic Car</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Advance Car</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Professional</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Motorcycle</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/20">
+              <tr class="hover:bg-white/[0.02]"><td class="px-5 py-3 text-on-surface-variant text-[13px]">Week 1 (1–7 May)</td><td class="px-5 py-3 text-on-surface font-semibold text-[14px]">6</td><td class="px-5 py-3 text-on-surface-variant text-[13px]">3</td><td class="px-5 py-3 text-on-surface-variant text-[13px]">2</td><td class="px-5 py-3 text-on-surface-variant text-[13px]">1</td><td class="px-5 py-3 text-on-surface-variant text-[13px]">0</td></tr>
+              <tr class="hover:bg-white/[0.02]"><td class="px-5 py-3 text-on-surface-variant text-[13px]">Week 2 (8–14 May)</td><td class="px-5 py-3 text-on-surface font-semibold text-[14px]">9</td><td class="px-5 py-3 text-on-surface-variant text-[13px]">4</td><td class="px-5 py-3 text-on-surface-variant text-[13px]">2</td><td class="px-5 py-3 text-on-surface-variant text-[13px]">2</td><td class="px-5 py-3 text-on-surface-variant text-[13px]">1</td></tr>
+              <tr class="hover:bg-white/[0.02]"><td class="px-5 py-3 text-on-surface-variant text-[13px]">Week 3 (15–20 May)</td><td class="px-5 py-3 text-primary-container font-semibold text-[14px]">13</td><td class="px-5 py-3 text-on-surface-variant text-[13px]">5</td><td class="px-5 py-3 text-on-surface-variant text-[13px]">4</td><td class="px-5 py-3 text-on-surface-variant text-[13px]">2</td><td class="px-5 py-3 text-on-surface-variant text-[13px]">2</td></tr>
+              <tr class="bg-surface-container/40"><td class="px-5 py-3 text-on-surface font-semibold text-[13px]">Total</td><td class="px-5 py-3 text-on-surface font-bold text-[15px]">28</td><td class="px-5 py-3 text-on-surface font-semibold text-[13px]">12</td><td class="px-5 py-3 text-on-surface font-semibold text-[13px]">8</td><td class="px-5 py-3 text-on-surface font-semibold text-[13px]">5</td><td class="px-5 py-3 text-on-surface font-semibold text-[13px]">3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. Payment Summary by Method -->
+      <div class="glass-panel rounded-2xl overflow-hidden">
+        <div class="p-5 border-b border-outline-variant/30">
+          <h2 class="font-headline-md text-[18px] text-on-surface font-semibold">Payment Summary by Method</h2>
+          <p class="text-[12px] text-on-surface-variant mt-0.5">Breakdown of payment channels · May 2026</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="border-b border-outline-variant/30 bg-surface-container/50">
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Method</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Transactions</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Amount Collected</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Share</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Distribution</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/20">
+              <tr class="hover:bg-white/[0.02]">
+                <td class="px-5 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-green-500/10 flex items-center justify-center text-lg">💵</div>
+                    <div><p class="text-on-surface font-medium text-[14px]">Cash</p><p class="text-on-surface-variant text-[11px]">In-branch collection</p></div>
+                  </div>
+                </td>
+                <td class="px-5 py-4 text-on-surface font-semibold text-[15px]">18</td>
+                <td class="px-5 py-4 text-on-surface font-semibold text-[15px]">৳56,200</td>
+                <td class="px-5 py-4 text-green-400 font-semibold text-[14px]">45%</td>
+                <td class="px-5 py-4 w-36">
+                  <div class="h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+                    <div class="h-full bg-green-400 rounded-full" style="width:45%"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-white/[0.02]">
+                <td class="px-5 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-blue-500/10 flex items-center justify-center text-lg">🏦</div>
+                    <div><p class="text-on-surface font-medium text-[14px]">Bank Transfer</p><p class="text-on-surface-variant text-[11px]">Online banking</p></div>
+                  </div>
+                </td>
+                <td class="px-5 py-4 text-on-surface font-semibold text-[15px]">9</td>
+                <td class="px-5 py-4 text-on-surface font-semibold text-[15px]">৳42,800</td>
+                <td class="px-5 py-4 text-blue-400 font-semibold text-[14px]">34%</td>
+                <td class="px-5 py-4 w-36">
+                  <div class="h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+                    <div class="h-full bg-blue-400 rounded-full" style="width:34%"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-white/[0.02]">
+                <td class="px-5 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-pink-500/10 flex items-center justify-center text-lg">📱</div>
+                    <div><p class="text-on-surface font-medium text-[14px]">bKash</p><p class="text-on-surface-variant text-[11px]">Mobile financial service</p></div>
+                  </div>
+                </td>
+                <td class="px-5 py-4 text-on-surface font-semibold text-[15px]">7</td>
+                <td class="px-5 py-4 text-on-surface font-semibold text-[15px]">৳25,500</td>
+                <td class="px-5 py-4 text-pink-400 font-semibold text-[14px]">20%</td>
+                <td class="px-5 py-4 w-36">
+                  <div class="h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+                    <div class="h-full bg-pink-400 rounded-full" style="width:20%"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr class="bg-surface-container/40">
+                <td class="px-5 py-4 text-on-surface font-bold text-[14px]">Total</td>
+                <td class="px-5 py-4 text-on-surface font-bold text-[15px]">34</td>
+                <td class="px-5 py-4 text-primary-container font-bold text-[15px]">৳1,24,500</td>
+                <td class="px-5 py-4 text-on-surface font-bold text-[14px]">100%</td>
+                <td class="px-5 py-4"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Student Completion List -->
+      <div class="glass-panel rounded-2xl overflow-hidden">
+        <div class="p-5 border-b border-outline-variant/30 flex items-center justify-between">
+          <div>
+            <h2 class="font-headline-md text-[18px] text-on-surface font-semibold">Student Completion List</h2>
+            <p class="text-[12px] text-on-surface-variant mt-0.5">Graduates of May 2026 · Uttara Branch</p>
+          </div>
+          <span class="status-badge bg-green-500/10 text-green-400 border border-green-500/20">12 Graduated</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="border-b border-outline-variant/30 bg-surface-container/50">
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Student</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Course</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Duration</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Completion</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Certificate</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/20">
+              <tr class="hover:bg-white/[0.02] transition-colors">
+                <td class="px-5 py-3.5">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 text-[11px] font-bold">AI</div>
+                    <div><p class="text-on-surface text-[13px] font-medium">Ariful Islam</p><p class="text-on-surface-variant text-[11px]">STU-2026-0028</p></div>
+                  </div>
+                </td>
+                <td class="px-5 py-3.5 text-on-surface text-[13px]">Basic Car</td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[13px]">30 days</td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[13px]">05 May 2026</td>
+                <td class="px-5 py-3.5"><span class="status-badge bg-green-500/10 text-green-400 border border-green-500/20 text-[11px]">✓ Issued</span></td>
+              </tr>
+              <tr class="hover:bg-white/[0.02] transition-colors">
+                <td class="px-5 py-3.5">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 text-[11px] font-bold">RB</div>
+                    <div><p class="text-on-surface text-[13px] font-medium">Rokeya Begum</p><p class="text-on-surface-variant text-[11px]">STU-2026-0024</p></div>
+                  </div>
+                </td>
+                <td class="px-5 py-3.5 text-on-surface text-[13px]">Advance Car</td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[13px]">45 days</td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[13px]">08 May 2026</td>
+                <td class="px-5 py-3.5"><span class="status-badge bg-green-500/10 text-green-400 border border-green-500/20 text-[11px]">✓ Issued</span></td>
+              </tr>
+              <tr class="hover:bg-white/[0.02] transition-colors">
+                <td class="px-5 py-3.5">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 text-[11px] font-bold">MN</div>
+                    <div><p class="text-on-surface text-[13px] font-medium">Masud Nabi</p><p class="text-on-surface-variant text-[11px]">STU-2026-0021</p></div>
+                  </div>
+                </td>
+                <td class="px-5 py-3.5 text-on-surface text-[13px]">Professional</td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[13px]">60 days</td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[13px]">12 May 2026</td>
+                <td class="px-5 py-3.5"><span class="status-badge bg-green-500/10 text-green-400 border border-green-500/20 text-[11px]">✓ Issued</span></td>
+              </tr>
+              <tr class="hover:bg-white/[0.02] transition-colors">
+                <td class="px-5 py-3.5">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 text-[11px] font-bold">JH</div>
+                    <div><p class="text-on-surface text-[13px] font-medium">Jahanara Hossain</p><p class="text-on-surface-variant text-[11px]">STU-2026-0019</p></div>
+                  </div>
+                </td>
+                <td class="px-5 py-3.5 text-on-surface text-[13px]">Basic Car</td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[13px]">30 days</td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[13px]">15 May 2026</td>
+                <td class="px-5 py-3.5"><span class="status-badge bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 text-[11px]">⏳ Pending</span></td>
+              </tr>
+              <tr class="hover:bg-white/[0.02] transition-colors">
+                <td class="px-5 py-3.5">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-teal-500/20 flex items-center justify-center text-teal-400 text-[11px] font-bold">AK</div>
+                    <div><p class="text-on-surface text-[13px] font-medium">Alamgir Khan</p><p class="text-on-surface-variant text-[11px]">STU-2026-0018</p></div>
+                  </div>
+                </td>
+                <td class="px-5 py-3.5 text-on-surface text-[13px]">Motorcycle</td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[13px]">21 days</td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[13px]">17 May 2026</td>
+                <td class="px-5 py-3.5"><span class="status-badge bg-green-500/10 text-green-400 border border-green-500/20 text-[11px]">✓ Issued</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="px-5 py-3 text-center border-t border-outline-variant/30">
+            <button class="text-primary-container text-[13px] hover:text-primary-container/80 font-semibold flex items-center gap-1 mx-auto">
+              <span class="material-symbols-outlined text-[16px]">expand_more</span> Show all 12 graduates
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export Section -->
+      <div class="glass-panel rounded-2xl p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary-container text-xl">file_download</span>
+          </div>
+          <div>
+            <h2 class="font-headline-md text-[17px] text-on-surface font-semibold">Export Report</h2>
+            <p class="text-[12px] text-on-surface-variant">Download the complete May 2026 report</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <button onclick="handleExport('pdf')" class="flex items-center gap-3 glass-panel rounded-xl px-6 py-4 hover:border-primary-container/40 yellow-glow-hover transition-all group">
+            <div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined text-red-400 text-xl">picture_as_pdf</span>
+            </div>
+            <div class="text-left">
+              <p class="text-on-surface font-semibold text-[14px]">Export as PDF</p>
+              <p class="text-on-surface-variant text-[12px]">Formatted for printing</p>
+            </div>
+          </button>
+          <button onclick="handleExport('excel')" class="flex items-center gap-3 glass-panel rounded-xl px-6 py-4 hover:border-green-500/40 transition-all group">
+            <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined text-green-400 text-xl">table_view</span>
+            </div>
+            <div class="text-left">
+              <p class="text-on-surface font-semibold text-[14px]">Export as Excel</p>
+              <p class="text-on-surface-variant text-[12px]">Full data spreadsheet</p>
+            </div>
+          </button>
+          <button onclick="handleExport('print')" class="flex items-center gap-3 glass-panel rounded-xl px-6 py-4 hover:border-blue-500/40 transition-all group">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined text-blue-400 text-xl">print</span>
+            </div>
+            <div class="text-left">
+              <p class="text-on-surface font-semibold text-[14px]">Print Report</p>
+              <p class="text-on-surface-variant text-[12px]">Direct printer output</p>
+            </div>
+          </button>
+        </div>
+        <div class="mt-4 flex items-center gap-2 text-[12px] text-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px]">lock</span>
+          Reports are scoped to <strong class="text-on-surface ml-1">Uttara Branch</strong> only. Cross-branch reports require Admin access.
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Export Toast -->
+  <div id="exportToast" class="fixed bottom-6 right-6 glass-modal rounded-2xl px-5 py-4 flex items-center gap-3 z-50 translate-y-20 opacity-0 transition-all duration-300">
+    <span class="material-symbols-outlined text-primary-container" id="toastIcon">download_done</span>
+    <div>
+      <p class="text-on-surface text-[14px] font-medium" id="toastMsg">Export started</p>
+      <p class="text-on-surface-variant text-[12px]" id="toastSub">Check your downloads folder</p>
+    </div>
+  </div>
+
+  <script>
+    function updateReport() {
+      const month = document.getElementById('monthSelect');
+      const year = document.getElementById('yearSelect');
+      const monthName = month.options[month.selectedIndex].text;
+      // Animate stat cards
+      const statEl = document.getElementById('statAdmissions');
+      statEl.classList.add('text-primary-container');
+      setTimeout(() => statEl.classList.remove('text-primary-container'), 800);
+    }
+
+    function handleExport(type) {
+      const msgs = {
+        pdf: { icon: 'picture_as_pdf', msg: 'PDF Export Started', sub: 'Generating formatted report…' },
+        excel: { icon: 'table_view', msg: 'Excel Export Started', sub: 'Preparing spreadsheet data…' },
+        print: { icon: 'print', msg: 'Print Dialog Opening', sub: 'Check your printer settings' }
+      };
+      const toast = document.getElementById('exportToast');
+      document.getElementById('toastIcon').textContent = msgs[type].icon;
+      document.getElementById('toastMsg').textContent = msgs[type].msg;
+      document.getElementById('toastSub').textContent = msgs[type].sub;
+      toast.classList.remove('translate-y-20','opacity-0');
+      toast.classList.add('translate-y-0','opacity-100');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20','opacity-0');
+        toast.classList.remove('translate-y-0','opacity-100');
+      }, 3000);
+      if (type === 'print') setTimeout(() => window.print(), 500);
+    }
+  </script>
+</body>
+</html>

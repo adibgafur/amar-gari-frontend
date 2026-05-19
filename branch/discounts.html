@@ -1,0 +1,433 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discounts – Uttara Branch | Amar Gari</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: { extend: {
+        colors: { "on-tertiary":"#2f3131","outline-variant":"#4d4732","outline":"#999077","secondary-fixed":"#e5e2e1","surface-variant":"#353535","on-secondary":"#313030","primary":"#fff6df","surface-container":"#1f2020","surface-container-low":"#1b1c1c","on-primary-fixed-variant":"#544600","tertiary-container":"#d9dada","on-error":"#690005","secondary-container":"#4a4949","on-tertiary-fixed":"#1a1c1c","surface-bright":"#393939","on-surface-variant":"#d0c6ab","on-tertiary-fixed-variant":"#454747","primary-container":"#ffd700","on-secondary-container":"#bab8b7","secondary-fixed-dim":"#c8c6c5","on-background":"#e4e2e1","secondary":"#c8c6c5","on-secondary-fixed":"#1c1b1b","on-primary-fixed":"#221b00","on-primary":"#3a3000","surface-container-lowest":"#0e0e0e","tertiary-fixed-dim":"#c6c6c7","on-surface":"#e4e2e1","surface":"#131313","inverse-primary":"#705d00","inverse-surface":"#e4e2e1","surface-dim":"#131313","tertiary-fixed":"#e2e2e2","on-primary-container":"#705e00","surface-container-highest":"#353535","primary-fixed-dim":"#e9c400","tertiary":"#f6f6f6","error-container":"#93000a","on-secondary-fixed-variant":"#474646","surface-tint":"#e9c400","background":"#131313","inverse-on-surface":"#303030","on-error-container":"#ffdad6","on-tertiary-container":"#5e5f60","primary-fixed":"#ffe16d","surface-container-high":"#2a2a2a","error":"#ffb4ab" },
+        borderRadius: { DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px","2xl":"1.5rem" },
+        fontFamily: { "headline-lg":["Sora"],"body-md":["Hanken Grotesk"],"headline-md":["Sora"],"headline-lg-mobile":["Sora"],"body-lg":["Hanken Grotesk"],"label-md":["Hanken Grotesk"],"headline-xl":["Sora"] },
+        fontSize: { "headline-lg":["32px",{lineHeight:"1.2",fontWeight:"700"}],"body-md":["16px",{lineHeight:"1.6",fontWeight:"400"}],"headline-md":["24px",{lineHeight:"1.3",fontWeight:"600"}],"headline-lg-mobile":["28px",{lineHeight:"1.2",fontWeight:"700"}],"body-lg":["18px",{lineHeight:"1.6",fontWeight:"400"}],"label-md":["14px",{lineHeight:"1.2",letterSpacing:"0.05em",fontWeight:"600"}],"headline-xl":["48px",{lineHeight:"1.1",letterSpacing:"-0.02em",fontWeight:"700"}] }
+      }}
+    }
+  </script>
+  <style>
+    .glass-panel { background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+    .glass-modal { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+    .yellow-glow { box-shadow: 0 0 20px rgba(255,215,0,0.2); }
+    .yellow-glow-hover:hover { box-shadow: 0 0 25px rgba(255,215,0,0.3); }
+    .liquid-bg { background: radial-gradient(circle at top right,rgba(255,215,0,0.05) 0%,transparent 40%),radial-gradient(circle at bottom left,rgba(255,215,0,0.03) 0%,transparent 40%); }
+    .sidebar-link { display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:12px; font-family:'Hanken Grotesk',sans-serif; font-size:14px; font-weight:500; color:#d0c6ab; transition:all 0.2s; }
+    .sidebar-link:hover { background:rgba(255,255,255,0.06); color:#e4e2e1; }
+    .sidebar-link.active { background:rgba(255,215,0,0.12); color:#ffd700; }
+    .sidebar-link .material-symbols-outlined { font-size:20px; }
+    .status-badge { display:inline-flex; align-items:center; padding:3px 10px; border-radius:9999px; font-size:12px; font-weight:600; letter-spacing:0.04em; }
+    .form-input { background: rgba(255,255,255,0.04); border: 1px solid rgba(77,71,50,0.6); border-radius: 12px; padding: 10px 14px; color: #e4e2e1; font-family: 'Hanken Grotesk',sans-serif; font-size: 14px; width: 100%; transition: border-color 0.2s; outline: none; }
+    .form-input:focus { border-color: rgba(255,215,0,0.5); background: rgba(255,215,0,0.03); }
+    .form-input::placeholder { color: #999077; }
+    ::-webkit-scrollbar { width:6px; } ::-webkit-scrollbar-track { background:#131313; } ::-webkit-scrollbar-thumb { background:#353535; border-radius:3px; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md liquid-bg min-h-screen">
+
+  <!-- SIDEBAR -->
+  <aside class="fixed top-0 left-0 h-full w-64 bg-surface-container-low border-r border-outline-variant/30 flex flex-col z-40 overflow-y-auto">
+    <div class="p-6 border-b border-outline-variant/30">
+      <img src="../assets/logo.png" style="filter: invert(1); mix-blend-mode: screen;" alt="Amar Gari Logo" class="h-8 w-auto" />
+      <div class="mt-3">
+        <p class="font-headline-md text-[13px] text-primary-container font-semibold leading-tight">Uttara Branch Manager</p>
+        <p class="font-label-md text-label-md text-on-surface-variant mt-0.5">Uttara, Dhaka</p>
+      </div>
+    </div>
+    <nav class="flex-1 p-3 space-y-1">
+      <a href="dashboard.html" class="sidebar-link"><span class="material-symbols-outlined">dashboard</span>Dashboard</a>
+      <a href="admissions.html" class="sidebar-link"><span class="material-symbols-outlined">how_to_reg</span>Admissions</a>
+      <a href="students.html" class="sidebar-link"><span class="material-symbols-outlined">group</span>Students</a>
+      <a href="payments.html" class="sidebar-link"><span class="material-symbols-outlined">payments</span>Payments</a>
+      <a href="online-students.html" class="sidebar-link"><span class="material-symbols-outlined">laptop</span>Online Students</a>
+      <a href="discounts.html" class="sidebar-link active"><span class="material-symbols-outlined">local_offer</span>Discounts</a>
+      <a href="monthly-report.html" class="sidebar-link"><span class="material-symbols-outlined">bar_chart</span>Monthly Report</a>
+      <div class="pt-4 border-t border-outline-variant/30 mt-4 space-y-1">
+        <a href="profile.html" class="sidebar-link"><span class="material-symbols-outlined">manage_accounts</span>Profile</a>
+        <a href="../index.html" class="sidebar-link text-error hover:text-error hover:bg-error/10"><span class="material-symbols-outlined">logout</span>Logout</a>
+      </div>
+    </nav>
+    <div class="p-4">
+      <div class="glass-panel rounded-xl p-3 text-center">
+        <span class="material-symbols-outlined text-primary-container text-2xl">location_on</span>
+        <p class="text-label-md font-label-md text-on-surface-variant mt-1">Branch Access Only</p>
+        <p class="text-[11px] text-on-surface-variant/60 mt-0.5">Uttara, Dhaka</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="md:ml-64 min-h-screen">
+
+    <!-- TOP BAR -->
+    <div class="sticky top-0 z-30 glass-panel border-b border-outline-variant/30 px-6 py-4 flex items-center justify-between">
+      <div>
+        <h1 class="font-headline-md text-headline-md text-on-surface">Discount Management</h1>
+        <p class="text-label-md font-label-md text-on-surface-variant mt-0.5">Uttara Branch · Dhaka</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-label-md font-label-md text-on-surface-variant hidden sm:block">Wed, 20 May 2026</span>
+        <div class="w-9 h-9 rounded-full bg-primary-container/10 border border-primary-container/30 flex items-center justify-center">
+          <span class="material-symbols-outlined text-primary-container text-[20px]">person</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-6 space-y-6">
+
+      <!-- Max discount limit notice -->
+      <div class="glass-panel rounded-2xl p-5 border border-blue-500/30">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-blue-400 text-xl">info</span>
+          </div>
+          <div>
+            <h3 class="font-semibold text-blue-300 text-[15px]">Discount Policy Notice</h3>
+            <p class="text-[13px] text-on-surface-variant mt-1">Branch managers can request discounts up to <span class="text-blue-300 font-semibold">25%</span> or <span class="text-blue-300 font-semibold">৳2,000</span> maximum per student. All discount requests require <span class="text-primary-container font-semibold">Admin approval</span> before application. Requests are typically reviewed within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Available Discounts Table -->
+      <div class="glass-panel rounded-2xl overflow-hidden">
+        <div class="p-5 border-b border-outline-variant/30 flex items-center justify-between">
+          <div>
+            <h2 class="font-headline-md text-[18px] text-on-surface font-semibold">Available Discounts</h2>
+            <p class="text-[12px] text-on-surface-variant mt-0.5">Admin-approved discounts you can apply</p>
+          </div>
+          <span class="status-badge bg-green-500/10 text-green-400 border border-green-500/20">3 Active</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="border-b border-outline-variant/30 bg-surface-container/50">
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Discount Name</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Type</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Value</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Valid Until</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Status</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Used Count</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/20">
+              <tr class="hover:bg-white/[0.02] transition-colors">
+                <td class="px-5 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-green-500/10 flex items-center justify-center">
+                      <span class="material-symbols-outlined text-green-400 text-[18px]">celebration</span>
+                    </div>
+                    <div>
+                      <p class="text-on-surface text-[14px] font-medium">Eid Special</p>
+                      <p class="text-on-surface-variant text-[11px]">DSC-2026-001</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-4"><span class="status-badge bg-purple-500/10 text-purple-400 border border-purple-500/20">% Percentage</span></td>
+                <td class="px-5 py-4 text-primary-container font-semibold text-[15px]">10%</td>
+                <td class="px-5 py-4 text-on-surface-variant text-[13px]">30 Jun 2026</td>
+                <td class="px-5 py-4"><span class="status-badge bg-green-500/10 text-green-400 border border-green-500/20">● Active</span></td>
+                <td class="px-5 py-4">
+                  <div class="flex items-center gap-2">
+                    <span class="text-on-surface font-semibold text-[14px]">14</span>
+                    <div class="flex-1 h-1.5 bg-surface-container-highest rounded-full min-w-[60px]">
+                      <div class="h-full bg-green-400 rounded-full" style="width:56%"></div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-white/[0.02] transition-colors">
+                <td class="px-5 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-blue-500/10 flex items-center justify-center">
+                      <span class="material-symbols-outlined text-blue-400 text-[18px]">family_restroom</span>
+                    </div>
+                    <div>
+                      <p class="text-on-surface text-[14px] font-medium">Sibling Discount</p>
+                      <p class="text-on-surface-variant text-[11px]">DSC-2026-002</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-4"><span class="status-badge bg-purple-500/10 text-purple-400 border border-purple-500/20">% Percentage</span></td>
+                <td class="px-5 py-4 text-primary-container font-semibold text-[15px]">15%</td>
+                <td class="px-5 py-4 text-on-surface-variant text-[13px]">31 Dec 2026</td>
+                <td class="px-5 py-4"><span class="status-badge bg-green-500/10 text-green-400 border border-green-500/20">● Active</span></td>
+                <td class="px-5 py-4">
+                  <div class="flex items-center gap-2">
+                    <span class="text-on-surface font-semibold text-[14px]">7</span>
+                    <div class="flex-1 h-1.5 bg-surface-container-highest rounded-full min-w-[60px]">
+                      <div class="h-full bg-blue-400 rounded-full" style="width:28%"></div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-white/[0.02] transition-colors">
+                <td class="px-5 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-yellow-500/10 flex items-center justify-center">
+                      <span class="material-symbols-outlined text-yellow-400 text-[18px]">alarm</span>
+                    </div>
+                    <div>
+                      <p class="text-on-surface text-[14px] font-medium">Early Bird Offer</p>
+                      <p class="text-on-surface-variant text-[11px]">DSC-2026-003</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-4"><span class="status-badge bg-orange-500/10 text-orange-400 border border-orange-500/20">৳ Fixed</span></td>
+                <td class="px-5 py-4 text-primary-container font-semibold text-[15px]">৳1,000</td>
+                <td class="px-5 py-4 text-on-surface-variant text-[13px]">15 Jun 2026</td>
+                <td class="px-5 py-4"><span class="status-badge bg-green-500/10 text-green-400 border border-green-500/20">● Active</span></td>
+                <td class="px-5 py-4">
+                  <div class="flex items-center gap-2">
+                    <span class="text-on-surface font-semibold text-[14px]">22</span>
+                    <div class="flex-1 h-1.5 bg-surface-container-highest rounded-full min-w-[60px]">
+                      <div class="h-full bg-yellow-400 rounded-full" style="width:88%"></div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-white/[0.02] transition-colors opacity-50">
+                <td class="px-5 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-surface-container-highest flex items-center justify-center">
+                      <span class="material-symbols-outlined text-on-surface-variant text-[18px]">local_offer</span>
+                    </div>
+                    <div>
+                      <p class="text-on-surface text-[14px] font-medium">New Year Special</p>
+                      <p class="text-on-surface-variant text-[11px]">DSC-2025-012</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-4"><span class="status-badge bg-purple-500/10 text-purple-400 border border-purple-500/20">% Percentage</span></td>
+                <td class="px-5 py-4 text-on-surface-variant font-semibold text-[15px]">20%</td>
+                <td class="px-5 py-4 text-on-surface-variant text-[13px]">31 Jan 2026</td>
+                <td class="px-5 py-4"><span class="status-badge bg-surface-container-highest text-on-surface-variant border border-outline-variant/40">Expired</span></td>
+                <td class="px-5 py-4 text-on-surface-variant text-[14px]">41</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Request New Discount Form -->
+      <div class="glass-panel rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h2 class="font-headline-md text-[18px] text-on-surface font-semibold">Request New Discount</h2>
+            <p class="text-[13px] text-on-surface-variant mt-0.5">Submit a request for Admin approval</p>
+          </div>
+          <div class="flex items-center gap-2 bg-yellow-500/10 border border-yellow-500/30 rounded-full px-3 py-1.5">
+            <span class="material-symbols-outlined text-yellow-400 text-[16px]">admin_panel_settings</span>
+            <span class="text-yellow-300 text-[12px] font-semibold">Requires Admin Approval</span>
+          </div>
+        </div>
+
+        <form id="discountForm" onsubmit="submitRequest(event)" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label class="text-label-md font-label-md text-on-surface-variant">Discount Name *</label>
+              <input type="text" class="form-input" placeholder="e.g. Ramadan Special 2026" required />
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-label-md font-label-md text-on-surface-variant">Discount Type *</label>
+              <select id="discountType" onchange="toggleValueLabel()" class="form-input">
+                <option value="percent">Percentage (%)</option>
+                <option value="fixed">Fixed Amount (৳)</option>
+              </select>
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-label-md font-label-md text-on-surface-variant" id="valueLabel">Discount Value (%) *</label>
+              <div class="relative">
+                <span id="valueSuffix" class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-[13px] font-semibold">%</span>
+                <input type="number" id="discountValue" class="form-input pr-10" placeholder="10" min="1" max="25" required />
+              </div>
+              <p class="text-[11px] text-on-surface-variant/60">Max: 25% or ৳2,000 per student</p>
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-label-md font-label-md text-on-surface-variant">Valid Until *</label>
+              <input type="date" class="form-input" required />
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-label-md font-label-md text-on-surface-variant">Reason / Justification *</label>
+            <textarea rows="3" class="form-input resize-none" placeholder="Explain why this discount is needed and who it targets…" required></textarea>
+          </div>
+          <div class="flex items-center gap-3 pt-2">
+            <button type="submit" class="flex items-center gap-2 bg-primary-container text-on-primary-container px-6 py-2.5 rounded-full font-label-md text-label-md yellow-glow hover:brightness-110 transition-all">
+              <span class="material-symbols-outlined text-[18px]">send</span> Submit for Approval
+            </button>
+            <button type="reset" class="flex items-center gap-2 border border-outline-variant/50 text-on-surface-variant px-5 py-2.5 rounded-full font-label-md text-label-md hover:bg-white/5 transition-all">
+              <span class="material-symbols-outlined text-[18px]">close</span> Clear
+            </button>
+          </div>
+        </form>
+
+        <!-- Success Message (hidden) -->
+        <div id="successMsg" class="hidden mt-4 flex items-center gap-3 bg-green-500/10 border border-green-500/30 rounded-xl px-4 py-3">
+          <span class="material-symbols-outlined text-green-400">check_circle</span>
+          <p class="text-green-300 text-[14px]">Request submitted! Admin will review within 24 hours.</p>
+        </div>
+      </div>
+
+      <!-- Applied Discounts Log -->
+      <div class="glass-panel rounded-2xl overflow-hidden">
+        <div class="p-5 border-b border-outline-variant/30">
+          <h2 class="font-headline-md text-[18px] text-on-surface font-semibold">Applied Discounts Log</h2>
+          <p class="text-[12px] text-on-surface-variant mt-0.5">Recent discount applications for Uttara Branch</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="border-b border-outline-variant/30 bg-surface-container/50">
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Student</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Discount Applied</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Original</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Discounted</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Savings</th>
+                <th class="text-left px-5 py-3 text-label-md font-label-md text-on-surface-variant">Date</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/20">
+              <tr class="hover:bg-white/[0.02] transition-colors">
+                <td class="px-5 py-3.5">
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 text-[11px] font-bold">TI</div>
+                    <div>
+                      <p class="text-on-surface text-[13px] font-medium">Tanvir Islam</p>
+                      <p class="text-on-surface-variant text-[11px]">STU-2026-0044</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-3.5"><span class="status-badge bg-green-500/10 text-green-400 border border-green-500/20 text-[11px]">Eid Special 10%</span></td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[13px]">৳8,500</td>
+                <td class="px-5 py-3.5 text-green-400 font-semibold text-[13px]">৳7,650</td>
+                <td class="px-5 py-3.5 text-primary-container font-semibold text-[13px]">৳850</td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[12px]">10 May 2026</td>
+              </tr>
+              <tr class="hover:bg-white/[0.02] transition-colors">
+                <td class="px-5 py-3.5">
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 text-[11px] font-bold">SA</div>
+                    <div>
+                      <p class="text-on-surface text-[13px] font-medium">Sumaiya Akter</p>
+                      <p class="text-on-surface-variant text-[11px]">STU-2026-0039</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-3.5"><span class="status-badge bg-blue-500/10 text-blue-400 border border-blue-500/20 text-[11px]">Sibling 15%</span></td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[13px]">৳12,000</td>
+                <td class="px-5 py-3.5 text-green-400 font-semibold text-[13px]">৳10,200</td>
+                <td class="px-5 py-3.5 text-primary-container font-semibold text-[13px]">৳1,800</td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[12px]">08 May 2026</td>
+              </tr>
+              <tr class="hover:bg-white/[0.02] transition-colors">
+                <td class="px-5 py-3.5">
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full bg-teal-500/20 flex items-center justify-center text-teal-400 text-[11px] font-bold">RH</div>
+                    <div>
+                      <p class="text-on-surface text-[13px] font-medium">Rashed Hossain</p>
+                      <p class="text-on-surface-variant text-[11px]">STU-2026-0036</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-3.5"><span class="status-badge bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 text-[11px]">Early Bird ৳1,000</span></td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[13px]">৳8,500</td>
+                <td class="px-5 py-3.5 text-green-400 font-semibold text-[13px]">৳7,500</td>
+                <td class="px-5 py-3.5 text-primary-container font-semibold text-[13px]">৳1,000</td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[12px]">05 May 2026</td>
+              </tr>
+              <tr class="hover:bg-white/[0.02] transition-colors">
+                <td class="px-5 py-3.5">
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 text-[11px] font-bold">MB</div>
+                    <div>
+                      <p class="text-on-surface text-[13px] font-medium">Mahbubur Bhuiyan</p>
+                      <p class="text-on-surface-variant text-[11px]">STU-2026-0031</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-5 py-3.5"><span class="status-badge bg-green-500/10 text-green-400 border border-green-500/20 text-[11px]">Eid Special 10%</span></td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[13px]">৳6,500</td>
+                <td class="px-5 py-3.5 text-green-400 font-semibold text-[13px]">৳5,850</td>
+                <td class="px-5 py-3.5 text-primary-container font-semibold text-[13px]">৳650</td>
+                <td class="px-5 py-3.5 text-on-surface-variant text-[12px]">02 May 2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pending Requests -->
+      <div class="glass-panel rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-headline-md text-[18px] text-on-surface font-semibold">Pending Approval Requests</h2>
+          <span class="status-badge bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">1 Pending</span>
+        </div>
+        <div class="bg-yellow-500/5 border border-yellow-500/20 rounded-xl p-4 flex items-start gap-4">
+          <div class="w-9 h-9 rounded-xl bg-yellow-500/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-yellow-400 text-[18px]">hourglass_top</span>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-start justify-between flex-wrap gap-2">
+              <div>
+                <p class="text-on-surface font-medium text-[14px]">Monsoon Offer 12%</p>
+                <p class="text-on-surface-variant text-[12px] mt-0.5">Requested by you · 18 May 2026</p>
+              </div>
+              <span class="status-badge bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">⏳ Awaiting Review</span>
+            </div>
+            <p class="text-on-surface-variant text-[13px] mt-2">Reason: To boost enrollments during the monsoon season when student traffic decreases.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function toggleValueLabel() {
+      const type = document.getElementById('discountType').value;
+      const label = document.getElementById('valueLabel');
+      const suffix = document.getElementById('valueSuffix');
+      const input = document.getElementById('discountValue');
+      if (type === 'percent') {
+        label.textContent = 'Discount Value (%) *';
+        suffix.textContent = '%';
+        input.max = 25;
+        input.placeholder = '10';
+      } else {
+        label.textContent = 'Discount Value (৳) *';
+        suffix.textContent = '৳';
+        input.max = 2000;
+        input.placeholder = '500';
+      }
+    }
+
+    function submitRequest(e) {
+      e.preventDefault();
+      const form = document.getElementById('discountForm');
+      const msg = document.getElementById('successMsg');
+      form.classList.add('opacity-50','pointer-events-none');
+      setTimeout(() => {
+        form.classList.remove('opacity-50','pointer-events-none');
+        msg.classList.remove('hidden');
+        msg.classList.add('flex');
+        form.reset();
+        setTimeout(() => { msg.classList.add('hidden'); msg.classList.remove('flex'); }, 5000);
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
